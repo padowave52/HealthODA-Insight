@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>HealthODA Insight</title>
+<style>
+:root{--bg:#f6f8fc;--surface:#fff;--ink:#10213d;--sub:#66748b;--line:#e7ecf4;--blue:#2a63f6;--navy:#11284f;--rose:#eb4d6d;--shadow:0 18px 42px rgba(17,40,79,.08)}
+*{box-sizing:border-box} body{margin:0;font-family:"Pretendard","Malgun Gothic",Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 4%,rgba(42,99,246,.08),transparent 24%),radial-gradient(circle at 90% 5%,rgba(16,185,129,.08),transparent 22%),var(--bg)}
+.shell{width:min(1180px,calc(100% - 42px));margin:0 auto;padding-bottom:40px} .nav{height:66px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;color:var(--navy);font-size:15px} .logo{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#2a63f6,#0ea5e9);color:#fff;display:grid;place-items:center;font-weight:900}
+.team-pill{padding:9px 14px;border:1px solid rgba(42,99,246,.14);background:rgba(255,255,255,.86);border-radius:999px;color:var(--navy);font-size:12px;font-weight:900}
+.hero-plain{padding:18px 2px 6px} .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:999px;background:#eef4ff;color:var(--blue);font-size:11.5px;font-weight:850;border:1px solid #dfe9ff;margin-bottom:12px}
+.hero-dot{width:7px;height:7px;border-radius:50%;background:var(--blue)} .hero-plain h1{margin:0;color:var(--navy);font-size:clamp(28px,4.2vw,48px);line-height:1.16;letter-spacing:-.06em;font-weight:930}
+.hero-plain p{margin:12px 0 0;color:var(--sub);font-size:13.6px;line-height:1.65;white-space:nowrap} .overview-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:18px;margin-top:20px;align-items:stretch}
+.card,.table-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)} .method-card{padding:28px 28px 20px} .eyebrow{display:block;color:var(--blue);font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+h2{margin:0;color:var(--navy);font-size:clamp(22px,2.5vw,30px);line-height:1.22;letter-spacing:-.045em;font-weight:900} .method-card>p{margin:12px 0 0;color:var(--sub);font-size:13.8px;line-height:1.68}
+.method-steps{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px} .method-step{background:#f9fbff;border:1px solid var(--line);border-radius:14px;padding:16px 14px} .method-step b{display:block;color:var(--blue);font-size:18px;margin-bottom:8px} .method-step span{color:var(--sub);font-size:13px;line-height:1.5}
+.metric-stack{display:grid;gap:14px} .metric{padding:22px} .metric label{display:block;color:var(--sub);font-weight:820;font-size:12px;margin-bottom:8px} .metric strong{display:block;color:var(--navy);font-size:32px;line-height:1;letter-spacing:-.05em} .metric p{margin:10px 0 0;color:var(--sub);line-height:1.56;font-size:13.3px}
+.section{margin-top:28px} .section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:14px} .muted{margin:0;color:var(--sub);line-height:1.58;font-size:13.4px;white-space:nowrap}
+.priority-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px} .priority-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 10px 28px rgba(17,40,79,.05)} .priority-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.rank{width:36px;height:36px;display:grid;place-items:center;border-radius:13px;background:#eef4ff;color:var(--blue);font-size:13px;font-weight:900} .flag-large{width:44px;height:30px;object-fit:cover;border-radius:2px;border:1px solid #d8e0ef} .priority-card h3{margin:0;font-size:20px;color:var(--navy)} .priority-card p{margin:8px 0 14px;color:var(--sub);font-size:13px;line-height:1.55;min-height:36px} .priority-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line)} .priority-bottom span{color:var(--sub);font-size:12px;font-weight:800} .priority-bottom strong{color:var(--rose);font-size:22px}
+.table-card{overflow:hidden} .table-title{padding:24px 24px 12px;display:flex;justify-content:space-between;align-items:end;gap:16px} .table-wrap{overflow-x:auto} table{width:100%;border-collapse:collapse;font-size:13px} th{padding:15px 14px;background:#f8fbff;color:#4e617d;font-size:13.2px;text-align:left;white-space:nowrap;border-top:1px solid var(--line);font-weight:900} td{padding:14px;vertical-align:top;border-top:1px solid var(--line)} .center-cell{text-align:center;vertical-align:middle} .data-text{font-size:14px;color:var(--ink)} .table-rank{width:29px;height:29px;display:inline-grid;place-items:center;border-radius:10px;background:#eef4ff;color:var(--blue);font-size:13px;font-weight:900} .country-cell-wrap{width:120px;vertical-align:middle} .country-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:92px} .flag-table-large{width:52px;height:36px;object-fit:cover;border-radius:2px;border:1px solid #d8e0ef;box-shadow:0 8px 18px rgba(17,40,79,.08)} .flag-fallback{width:52px;height:36px;display:inline-grid;place-items:center;font-size:24px} .country-cell strong{font-size:15px;color:var(--navy);text-align:center;line-height:1.3;word-break:keep-all} .score-pill{display:inline-block;min-width:52px;text-align:center;padding:7px 10px;border-radius:999px;background:#fff2f4;color:var(--rose);font-size:13px;font-weight:900} .service-one-line{white-space:nowrap;min-width:280px;font-size:14px;color:var(--ink);vertical-align:middle} .reason{min-width:240px;line-height:1.7;color:var(--sub);font-size:13.6px} .reason strong{color:var(--navy);font-weight:900;font-size:13.8px}
+.note{margin-top:26px;padding:26px;border-radius:18px;background:linear-gradient(135deg,#10213d,#17356d);color:rgba(255,255,255,.88);box-shadow:var(--shadow);line-height:1.7;font-size:14px} .note strong{color:#a7f3d0;font-size:15px}
+@media(max-width:940px){.overview-grid,.priority-grid{grid-template-columns:1fr}.method-steps{grid-template-columns:1fr}.section-head,.table-title{flex-direction:column;align-items:flex-start}.hero-plain p,.muted,.service-one-line{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="nav"><div class="brand"><div class="logo">H</div>HealthODA Insight</div><div class="team-pill">TEAM 0514_Lab</div></nav>
+<section class="hero-plain"><div class="hero-badge"><span class="hero-dot"></span> KOICA 공공데이터 + World Bank 보건지표 기반 분석</div><h1>보건의료 ODA의 수요와 공백을 데이터로 찾다</h1><p>국가별 KOICA 보건지원 이력과 국제 보건지표를 결합해 보건의료 ODA 수요-지원 불균형 가능성을 탐색하고, 국가별 맞춤형 디지털헬스·보건사업 유형을 제안합니다.</p></section>
+<section class="overview-grid"><div class="card method-card"><span class="eyebrow">Enhanced Analysis Method</span><h2>고도화 분석 방식 요약</h2><p>KOICA 보건 ODA 사업 833건과 World Bank 보건지표를 결합하여 보건수요 점수, KOICA 보건지원 점수, 수요-지원 불균형 점수를 산출했습니다.</p><div class="method-steps"><div class="method-step"><b>1</b><span>KOICA 데이터와 보건지표 병합</span></div><div class="method-step"><b>2</b><span>산모·아동·감염병·의료자원 점수화</span></div><div class="method-step"><b>3</b><span>ML/설명가능성 기반 추천 근거 생성</span></div></div></div><aside class="metric-stack"><div class="card metric"><label>Filtered Health ODA Projects</label><strong>833</strong><p>KOICA ODA 실적보고 로데이터에서 보건·의료 관련 사업을 탐색적으로 필터링했습니다.</p></div><div class="card metric"><label>Enhanced Candidate Countries</label><strong>20</strong><p>보건지표와 KOICA 보건지원 수준을 결합해 우선검토 후보 국가를 도출했습니다.</p></div></aside></section>
+<section class="section"><div class="section-head"><div><span class="eyebrow">Priority Snapshot</span><h2>우선검토 상위 국가</h2></div><p class="muted">상위 국가는 정책 판단이 아니라 공공데이터 기반 추가 검토 후보입니다.</p></div><div class="priority-grid">
+        <article class="priority-card">
+          <div class="priority-top"><span class="rank">01</span><img class="flag-large" src="https://flagcdn.com/w80/so.png" alt="소말리아 국기" loading="lazy"></div>
+          <h3>소말리아</h3>
+          <p>모자보건·아동건강 디지털 모니터링</p>
+          <div class="priority-bottom"><span>고도화 불균형 점수</span><strong>89.7</strong></div>
+        </article>
+        
+        <article class="priority-card">
+          <div class="priority-top"><span class="rank">02</span><img class="flag-large" src="https://flagcdn.com/w80/cf.png" alt="중앙아프리카 국기" loading="lazy"></div>
+          <h3>중앙아프리카</h3>
+          <p>모자보건·아동건강 디지털 모니터링</p>
+          <div class="priority-bottom"><span>고도화 불균형 점수</span><strong>88.3</strong></div>
+        </article>
+        
+        <article class="priority-card">
+          <div class="priority-top"><span class="rank">03</span><img class="flag-large" src="https://flagcdn.com/w80/ss.png" alt="남수단 국기" loading="lazy"></div>
+          <h3>남수단</h3>
+          <p>모자보건·아동건강 디지털 모니터링</p>
+          <div class="priority-bottom"><span>고도화 불균형 점수</span><strong>84.7</strong></div>
+        </article>
+        </div></section>
+<section class="section table-card"><div class="table-title"><div><span class="eyebrow">Enhanced Recommendation Table</span><h2>보건지표 결합 국가별 추천 결과</h2></div><p class="muted">상위 12개 국가 표시</p></div><div class="table-wrap"><table><thead><tr><th>순위</th><th>국가</th><th>보건사업</th><th>보건수요</th><th>보건지원</th><th>불균형</th><th>추천 사업 유형</th><th>추천 근거</th></tr></thead><tbody>
+        <tr>
+          <td class="center-cell"><span class="table-rank">1</span></td>
+          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/so.png" alt="소말리아 국기" loading="lazy"><strong>소말리아</strong></div></td>
+          <td class="center-cell data-text">1</td>
+          <td class="center-cell data-text">84.7</td>
+          <td class="center-cell data-text">0.0</td>
+          <td class="center-cell"><span class="score-pill">89.7</span></td>
+          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
+          <td class="reason"><strong>산모사망률</strong> 563.0<br><strong>영아사망률</strong> 67.3<br><strong>기대수명</strong> 58.8<br><strong>의사 수</strong> 0.0<br><strong>병상 수</strong> 0.9<br><strong>보건수요 점수</strong> 84.7<br><strong>불균형 점수</strong> 89.7</td>
+        </tr>
+        
+        <tr>
+          <td class="center-cell"><span class="table-rank">2</span></td>
+          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/cf.png" alt="중앙아프리카 국기" loading="lazy"><strong>중앙아프리카</strong></div></td>
+          <td class="center-cell data-text">0</td>
+          <td class="center-cell data-text">83.6</td>
+          <td class="center-cell data-text">0.6</td>
+          <td class="center-cell"><span class="score-pill">88.3</span></td>
+          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
+          <td class="reason"><strong>산모사망률</strong> 692.0<br><strong>영아사망률</strong> 60.8<br><strong>기대수명</strong> 57.4<br><strong>의사 수</strong> 0.1<br><strong>병상 수</strong> 1.0<br><strong>DPT 예방접종률</strong> 40.0<br><strong>결핵 발생률</strong> 428.0<br><strong>보건수요 점수</strong> 83.6<br><strong>불균형 점수</strong> 88.3</td>
+        </tr>
+        
+        <tr>
+          <td class="center-cell"><span class="table-rank">3</span></td>
+          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/ss.png" alt="남수단 국기" loading="lazy"><strong>남수단</strong></div></td>
+          <td class="center-cell data-text">1</td>
+          <td class="center-cell data-text">74.4</td>
+          <td class="center-cell data-text">0.0</td>
+          <td class="center-cell"><span class="score-pill">84.7</span></td>
+          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
+          <td class="reason"><strong>산모사망률</strong> 692.0<br><strong>영아사망률</strong> 71.9<br><strong>기대수명</strong> 57.6<br><strong>의사 수</strong> 0.0<br><strong>DPT 예방접종률</strong> 73.0<br><strong>결핵 발생률</strong> 326.0<br><strong>보건수요 점수</strong> 74.4<br><strong>불균형 점수</strong> 84.7</td>
+        </tr>
+        
+        <tr>
+          <td class="center-cell"><span class="table-rank">4</span></td>
+          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/td.png" alt="차드 국기" loading="lazy"><strong>차드</strong></div></td>
+          <td class="center-cell data-text">2</td>
+          <td class="center-cell data-text">77.1</td>
+          <td class="center-cell data-text">0.0</td>
+          <td class="center-cell"><span class="score-pill">82.8</span></td>
+          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
+          <td class="reason"><strong>산모사망률</strong> 748.0<br><strong>영아사망률</strong> 58.0<br><strong>기대수명</strong> 55.1<br><strong>의사 수</strong> 0.1<br><strong>병상 수</strong> 0.1<br><strong>DPT 예방접종률</strong> 67.0<br><strong>결핵 발생률</strong> 120.0<br><strong>보건수요 점수</strong> 77.1<br><strong>불균형 점수</strong> 82.8</td>
+        </tr>
+        
+        <tr>
+          <td class="center-cell"><span class="table-rank">5</span></td>
+          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/ng.png" alt="나이지리아 국기" loading="lazy"><strong>나이지리아</strong></div></td>
+          <td class="center-cell data-text">10</td>
+          <td class="center-cell data-text">81.1</td>
+          <td class="center-cell data-text">8.8</td>
+          <td class="center-cell"><span class="score-pill">79.3</span></td>
+          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
+          <td class="reason"><strong>산모사망률</strong> 993.0<br><strong>영아사망률</strong> 70.1<br><strong>기대수명</strong> 54.5<br><strong>의사 수</strong> 0.4<br><strong>DPT 예방접종률</strong> 67.0<br><strong>결핵 발생률</strong> 219.0<br><strong>보건수요 점수</strong> 81.1<br><strong>불균형 점수</strong> 79.3</td>
+        </tr>
+        
+        <tr>
+          <td class="center-cell"><span class="table-rank">6</span></td>
+          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/gn.png" alt="기니 국기" loading="lazy"><strong>기니</strong></div></td>
+          <td class="center-cell data-text">1</td>
+          <td class="center-cell data-text">75.1</td>
+          <td class="center-cell data-text">0.1</td>
+          <td class="center-cell"><span class="score-pill">78.6</span></td>
+          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
+          <td class="reason"><strong>산모사망률</strong> 494.0<br><strong>영아사망률</strong> 61.4<br><strong>기대수명</strong> 60.7<br><strong>의사 수</strong> 0.2<br><strong>병상 수</strong> 0.3<br><strong>DPT 예방접종률</strong> 60.0<br><strong>결핵 발생률</strong> 178.0<br><strong>보건수요 점수</strong> 75.1<br><strong>불균형 점수</strong> 78.6</td>
+        </tr>
+        
+        <tr>
+          <td class="center-cell"><span class="table-rank">7</span></td>
+          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/mg.png" alt="마다가스카르 국기" loading="lazy"><strong>마다가스카르</strong></div></td>
+          <td class="center-cell data-text">2</td>
+          <td class="center-cell data-text">69.1</td>
+          <td class="center-cell data-text">4.1</td>
+          <td class="center-cell"><span class="score-pill">76.1</span></td>
+          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
+          <td class="reason"><strong>산모사망률</strong> 445.0<br><strong>영아사망률</strong> 43.7<br><strong>기대수명</strong> 63.6<br><strong>의사 수</strong> 0.2<br><strong>병상 수</strong> 0.3<br><strong>DPT 예방접종률</strong> 65.0<br><strong>결핵 발생률</strong> 220.0<br><strong>보건수요 점수</strong> 69.1<br><strong>불균형 점수</strong> 76.1</td>
+        </tr>
+        
+        <tr>
+          <td class="center-cell"><span class="table-rank">8</span></td>
+          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/ne.png" alt="니제르 국기" loading="lazy"><strong>니제르</strong></div></td>
+          <td class="center-cell data-text">1</td>
+          <td class="center-cell data-text">68.3</td>
+          <td class="center-cell data-text">5.6</td>
+          <td class="center-cell"><span class="score-pill">76.0</span></td>
+          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
+          <td class="reason"><strong>산모사망률</strong> 350.0<br><strong>영아사망률</strong> 66.9<br><strong>기대수명</strong> 61.2<br><strong>의사 수</strong> 0.0<br><strong>병상 수</strong> 0.3<br><strong>DPT 예방접종률</strong> 85.0<br><strong>결핵 발생률</strong> 83.0<br><strong>보건수요 점수</strong> 68.3<br><strong>불균형 점수</strong> 76.0</td>
+        </tr>
+        
+        <tr>
+          <td class="center-cell"><span class="table-rank">9</span></td>
+          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/ml.png" alt="말리 국기" loading="lazy"><strong>말리</strong></div></td>
+          <td class="center-cell data-text">0</td>
+          <td class="center-cell data-text">66.0</td>
+          <td class="center-cell data-text">1.1</td>
+          <td class="center-cell"><span class="score-pill">75.8</span></td>
+          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
+          <td class="reason"><strong>산모사망률</strong> 367.0<br><strong>영아사망률</strong> 49.3<br><strong>기대수명</strong> 60.4<br><strong>의사 수</strong> 0.2<br><strong>병상 수</strong> 0.2<br><strong>DPT 예방접종률</strong> 75.0<br><strong>결핵 발생률</strong> 52.0<br><strong>보건수요 점수</strong> 66.0<br><strong>불균형 점수</strong> 75.8</td>
+        </tr>
+        
+        <tr>
+          <td class="center-cell"><span class="table-rank">10</span></td>
+          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/cd.png" alt="콩고민주공화국 국기" loading="lazy"><strong>콩고민주공화국</strong></div></td>
+          <td class="center-cell data-text">0</td>
+          <td class="center-cell data-text">72.5</td>
+          <td class="center-cell data-text">29.8</td>
+          <td class="center-cell"><span class="score-pill">75.8</span></td>
+          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
+          <td class="reason"><strong>산모사망률</strong> 427.0<br><strong>영아사망률</strong> 57.2<br><strong>기대수명</strong> 61.9<br><strong>의사 수</strong> 0.2<br><strong>DPT 예방접종률</strong> 60.0<br><strong>결핵 발생률</strong> 385.0<br><strong>보건수요 점수</strong> 72.5<br><strong>불균형 점수</strong> 75.8</td>
+        </tr>
+        
+        <tr>
+          <td class="center-cell"><span class="table-rank">11</span></td>
+          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/lr.png" alt="라이베리아 국기" loading="lazy"><strong>라이베리아</strong></div></td>
+          <td class="center-cell data-text">1</td>
+          <td class="center-cell data-text">67.1</td>
+          <td class="center-cell data-text">3.2</td>
+          <td class="center-cell"><span class="score-pill">74.2</span></td>
+          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
+          <td class="reason"><strong>산모사망률</strong> 628.0<br><strong>영아사망률</strong> 63.6<br><strong>기대수명</strong> 62.2<br><strong>의사 수</strong> 0.2<br><strong>병상 수</strong> 1.6<br><strong>DPT 예방접종률</strong> 83.0<br><strong>결핵 발생률</strong> 215.0<br><strong>보건수요 점수</strong> 67.1<br><strong>불균형 점수</strong> 74.2</td>
+        </tr>
+        
+        <tr>
+          <td class="center-cell"><span class="table-rank">12</span></td>
+          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/gw.png" alt="기니비사우 국기" loading="lazy"><strong>기니비사우</strong></div></td>
+          <td class="center-cell data-text">0</td>
+          <td class="center-cell data-text">61.3</td>
+          <td class="center-cell data-text">0.2</td>
+          <td class="center-cell"><span class="score-pill">73.8</span></td>
+          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
+          <td class="reason"><strong>산모사망률</strong> 505.0<br><strong>영아사망률</strong> 43.4<br><strong>기대수명</strong> 64.1<br><strong>의사 수</strong> 0.3<br><strong>DPT 예방접종률</strong> 74.0<br><strong>결핵 발생률</strong> 178.0<br><strong>보건수요 점수</strong> 61.3<br><strong>불균형 점수</strong> 73.8</td>
+        </tr>
+        </tbody></table></div></section>
+<section class="note"><strong>해석상 유의사항</strong><br>본 모델은 KOICA 공공데이터와 국제 보건지표를 결합한 탐색적 의사결정 보조 모델입니다. 일부 국가는 World Bank 최신 보건지표가 제한적일 수 있으므로 최종 정책판단이 아니라 추가 검토 후보로 해석해야 합니다.</section>
+</div>
+</body>
+</html>
