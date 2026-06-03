@@ -3,188 +3,445 @@
 <head>
 <meta charset="utf-8">
 <title>HealthODA Insight</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-:root{--bg:#f6f8fc;--surface:#fff;--ink:#10213d;--sub:#66748b;--line:#e7ecf4;--blue:#2a63f6;--navy:#11284f;--rose:#eb4d6d;--shadow:0 18px 42px rgba(17,40,79,.08)}
-*{box-sizing:border-box} body{margin:0;font-family:"Pretendard","Malgun Gothic",Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 4%,rgba(42,99,246,.08),transparent 24%),radial-gradient(circle at 90% 5%,rgba(16,185,129,.08),transparent 22%),var(--bg)}
-.shell{width:min(1180px,calc(100% - 42px));margin:0 auto;padding-bottom:40px} .nav{height:66px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;font-weight:850;color:var(--navy);font-size:15px} .logo{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#2a63f6,#0ea5e9);color:#fff;display:grid;place-items:center;font-weight:900}
-.team-pill{padding:9px 14px;border:1px solid rgba(42,99,246,.14);background:rgba(255,255,255,.86);border-radius:999px;color:var(--navy);font-size:12px;font-weight:900}
-.hero-plain{padding:18px 2px 6px} .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:999px;background:#eef4ff;color:var(--blue);font-size:11.5px;font-weight:850;border:1px solid #dfe9ff;margin-bottom:12px}
-.hero-dot{width:7px;height:7px;border-radius:50%;background:var(--blue)} .hero-plain h1{margin:0;color:var(--navy);font-size:clamp(28px,4.2vw,48px);line-height:1.16;letter-spacing:-.06em;font-weight:930}
-.hero-plain p{margin:12px 0 0;color:var(--sub);font-size:13.6px;line-height:1.65;white-space:nowrap} .overview-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:18px;margin-top:20px;align-items:stretch}
-.card,.table-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)} .method-card{padding:28px 28px 20px} .eyebrow{display:block;color:var(--blue);font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
-h2{margin:0;color:var(--navy);font-size:clamp(22px,2.5vw,30px);line-height:1.22;letter-spacing:-.045em;font-weight:900} .method-card>p{margin:12px 0 0;color:var(--sub);font-size:13.8px;line-height:1.68}
-.method-steps{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px} .method-step{background:#f9fbff;border:1px solid var(--line);border-radius:14px;padding:16px 14px} .method-step b{display:block;color:var(--blue);font-size:18px;margin-bottom:8px} .method-step span{color:var(--sub);font-size:13px;line-height:1.5}
-.metric-stack{display:grid;gap:14px} .metric{padding:22px} .metric label{display:block;color:var(--sub);font-weight:820;font-size:12px;margin-bottom:8px} .metric strong{display:block;color:var(--navy);font-size:32px;line-height:1;letter-spacing:-.05em} .metric p{margin:10px 0 0;color:var(--sub);line-height:1.56;font-size:13.3px}
-.section{margin-top:28px} .section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:14px} .muted{margin:0;color:var(--sub);line-height:1.58;font-size:13.4px;white-space:nowrap}
-.priority-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px} .priority-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 10px 28px rgba(17,40,79,.05)} .priority-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.rank{width:36px;height:36px;display:grid;place-items:center;border-radius:13px;background:#eef4ff;color:var(--blue);font-size:13px;font-weight:900} .flag-large{width:44px;height:30px;object-fit:cover;border-radius:2px;border:1px solid #d8e0ef} .priority-card h3{margin:0;font-size:20px;color:var(--navy)} .priority-card p{margin:8px 0 14px;color:var(--sub);font-size:13px;line-height:1.55;min-height:36px} .priority-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line)} .priority-bottom span{color:var(--sub);font-size:12px;font-weight:800} .priority-bottom strong{color:var(--rose);font-size:22px}
-.table-card{overflow:hidden} .table-title{padding:24px 24px 12px;display:flex;justify-content:space-between;align-items:end;gap:16px} .table-wrap{overflow-x:auto} table{width:100%;border-collapse:collapse;font-size:13px} th{padding:15px 14px;background:#f8fbff;color:#4e617d;font-size:13.2px;text-align:left;white-space:nowrap;border-top:1px solid var(--line);font-weight:900} td{padding:14px;vertical-align:top;border-top:1px solid var(--line)} .center-cell{text-align:center;vertical-align:middle} .data-text{font-size:14px;color:var(--ink)} .table-rank{width:29px;height:29px;display:inline-grid;place-items:center;border-radius:10px;background:#eef4ff;color:var(--blue);font-size:13px;font-weight:900} .country-cell-wrap{width:120px;vertical-align:middle} .country-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:92px} .flag-table-large{width:52px;height:36px;object-fit:cover;border-radius:2px;border:1px solid #d8e0ef;box-shadow:0 8px 18px rgba(17,40,79,.08)} .flag-fallback{width:52px;height:36px;display:inline-grid;place-items:center;font-size:24px} .country-cell strong{font-size:15px;color:var(--navy);text-align:center;line-height:1.3;word-break:keep-all} .score-pill{display:inline-block;min-width:52px;text-align:center;padding:7px 10px;border-radius:999px;background:#fff2f4;color:var(--rose);font-size:13px;font-weight:900} .service-one-line{white-space:nowrap;min-width:280px;font-size:14px;color:var(--ink);vertical-align:middle} .reason{min-width:240px;line-height:1.7;color:var(--sub);font-size:13.6px} .reason strong{color:var(--navy);font-weight:900;font-size:13.8px}
-.note{margin-top:26px;padding:26px;border-radius:18px;background:linear-gradient(135deg,#10213d,#17356d);color:rgba(255,255,255,.88);box-shadow:var(--shadow);line-height:1.7;font-size:14px} .note strong{color:#a7f3d0;font-size:15px}
-@media(max-width:940px){.overview-grid,.priority-grid{grid-template-columns:1fr}.method-steps{grid-template-columns:1fr}.section-head,.table-title{flex-direction:column;align-items:flex-start}.hero-plain p,.muted,.service-one-line{white-space:normal}}
+:root {
+  --bg:#f7f9fc; --surface:#fff; --ink:#10213d; --sub:#66748b; --line:#e7ecf4;
+  --blue:#2463eb; --blue2:#0ea5e9; --green:#10b981; --rose:#e94d6a; --navy:#11284f;
+  --shadow:0 16px 36px rgba(17,40,79,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Malgun Gothic",Arial,sans-serif;background:radial-gradient(circle at 8% 0%,rgba(36,99,235,.09),transparent 26%),radial-gradient(circle at 90% 4%,rgba(16,185,129,.08),transparent 24%),var(--bg);color:var(--ink)}
+.shell{width:min(1200px,calc(100% - 40px));margin:0 auto;padding-bottom:44px}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:900;color:var(--navy)}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--blue2));display:grid;place-items:center;color:#fff;font-weight:900}
+.team{font-size:12px;font-weight:900;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 13px;box-shadow:0 8px 20px rgba(17,40,79,.05)}
+.hero{padding:18px 0 20px}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#eef4ff;color:var(--blue);border:1px solid #dce8ff;border-radius:999px;padding:7px 11px;font-size:11.5px;font-weight:900;margin-bottom:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+h1{margin:0;color:var(--navy);font-size:clamp(30px,4.5vw,52px);line-height:1.12;letter-spacing:-.06em;font-weight:950}
+.hero p{margin:12px 0 0;color:var(--sub);font-size:13.8px;line-height:1.65;white-space:nowrap}
+.quick{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.search-card{padding:22px}
+.eyebrow{display:block;color:var(--blue);font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px}
+h2{margin:0;color:var(--navy);font-size:26px;letter-spacing:-.04em;line-height:1.25}
+.search-row{display:flex;gap:10px;margin-top:16px}
+.search-row input{flex:1;border:1px solid var(--line);border-radius:12px;padding:14px 14px;font-size:14px;color:var(--ink);outline:none;background:#fbfdff}
+.search-row input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(36,99,235,.08)}
+.search-row button{border:0;border-radius:12px;background:var(--navy);color:#fff;padding:0 16px;font-weight:900;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:#f8fbff;color:var(--sub);border-radius:999px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer}
+.chip.active,.chip:hover{background:#eef4ff;color:var(--blue);border-color:#dbe8ff}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.metric{padding:20px}
+.metric label{display:block;color:var(--sub);font-size:12px;font-weight:850;margin-bottom:8px}
+.metric strong{font-size:31px;color:var(--navy);letter-spacing:-.05em}
+.metric p{margin:8px 0 0;color:var(--sub);font-size:13px;line-height:1.5}
+.main-grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px;margin-top:18px}
+.list-card{padding:16px;max-height:730px;overflow:auto}
+.list-card h3{margin:0 0 12px;color:var(--navy);font-size:18px}
+.country-list{display:grid;gap:8px}
+.country-item{display:grid;grid-template-columns:34px 34px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px;cursor:pointer;transition:.15s}
+.country-item:hover,.country-item.active{border-color:#cfe0ff;background:#f8fbff;transform:translateY(-1px)}
+.rank{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#eef4ff;color:var(--blue);font-size:12px;font-weight:900}
+.flag-sm{width:34px;height:24px;object-fit:cover;border-radius:2px;border:1px solid #d8e0ef;background:#fff}
+.country-item b{font-size:14px;color:var(--navy)}
+.country-item span{font-size:12px;color:var(--sub)}
+.score{font-size:13px;font-weight:900;color:var(--rose);background:#fff3f5;border-radius:999px;padding:6px 8px}
+.detail{padding:22px}
+.detail-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:18px}
+.detail-title{display:flex;gap:14px;align-items:center}
+.flag-lg{width:64px;height:44px;object-fit:cover;border-radius:2px;border:1px solid #d8e0ef;background:#fff;box-shadow:0 8px 18px rgba(17,40,79,.08)}
+.detail-title h2{font-size:30px}
+.detail-title p{margin:5px 0 0;color:var(--sub);font-size:13px}
+.badge-score{text-align:right}
+.badge-score label{display:block;color:var(--sub);font-size:12px;font-weight:850;margin-bottom:5px}
+.badge-score strong{font-size:34px;color:var(--rose);letter-spacing:-.05em}
+.reco{margin-top:18px;background:linear-gradient(135deg,#f8fbff,#eef7ff);border:1px solid #dce8ff;border-radius:16px;padding:18px}
+.reco span{font-size:12px;font-weight:900;color:var(--blue);letter-spacing:.08em;text-transform:uppercase}
+.reco h3{margin:8px 0 0;color:var(--navy);font-size:22px;letter-spacing:-.04em}
+.detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.ind{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.ind label{display:block;color:var(--sub);font-size:12px;font-weight:850;margin-bottom:7px}
+.ind strong{color:var(--navy);font-size:19px}
+.reason-box{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+.reason-box h3{margin:0 0 10px;font-size:18px;color:var(--navy)}
+.reason-lines{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 16px}
+.reason-lines div{color:var(--sub);font-size:13.5px;line-height:1.55}
+.reason-lines b{color:var(--navy)}
+.section{margin-top:18px}
+.compare{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.select-box select{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fbfdff;color:var(--ink);font-weight:800}
+.compare-table{margin-top:12px;width:100%;border-collapse:collapse;font-size:13px;overflow:hidden;border-radius:14px}
+.compare-table th,.compare-table td{border:1px solid var(--line);padding:11px;text-align:left}
+.compare-table th{background:#f8fbff;color:#4e617d}
+.note{margin-top:18px;background:linear-gradient(135deg,#10213d,#17356d);color:rgba(255,255,255,.88);border-radius:18px;padding:20px;font-size:13.5px;line-height:1.7}
+.note b{color:#a7f3d0}
+@media(max-width:980px){
+ .hero p{white-space:normal} .quick,.main-grid,.compare{grid-template-columns:1fr} .metrics,.detail-grid,.reason-lines{grid-template-columns:1fr 1fr} .detail-head{flex-direction:column} .badge-score{text-align:left}
+}
+@media(max-width:640px){.detail-grid,.reason-lines,.metrics{grid-template-columns:1fr}}
+
+.story-card{
+  margin-top:18px;
+  padding:20px 22px;
+  background:#ffffff;
+  border:1px solid #e7ecf4;
+  border-left:4px solid #17356d;
+  border-radius:14px;
+  box-shadow:none;
+  color:#10213d;
+}
+
+.story-card:after{
+  display:none;
+}
+
+.story-card span{
+  display:block;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:0.08em;
+  color:#4f6b95;
+  margin-bottom:8px;
+  text-transform:uppercase;
+}
+
+.story-card h3{
+  margin:0 0 10px 0;
+  font-size:23px;
+  line-height:1.35;
+  letter-spacing:-0.03em;
+  color:#10213d;
+}
+
+.story-card p{
+  margin:0;
+  font-size:14px;
+  line-height:1.75;
+  color:#4a5b75;
+  max-width:none;
+}
+
+.pathway{
+  display:none;
+}
+.action-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:14px;
+}
+.action{
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:14px;
+  padding:14px;
+}
+.action b{
+  display:block;
+  color:var(--navy);
+  font-size:14px;
+  margin-bottom:7px;
+}
+.action ul{
+  margin:0;
+  padding-left:18px;
+  color:var(--sub);
+  font-size:13px;
+  line-height:1.65;
+}
+.note-plain{
+  margin-top:18px;
+  padding:4px 2px 0;
+  background:none;
+  border:none;
+  box-shadow:none;
+}
+.note-plain-title{
+  margin-bottom:8px;
+  font-size:14px;
+  font-weight:900;
+  color:#d92d20;
+}
+.note-plain ul{
+  margin:0;
+  padding-left:20px;
+}
+.note-plain li{
+  color:#d92d20;
+  font-size:13.5px;
+  line-height:1.75;
+  font-weight:700;
+  margin-bottom:4px;
+}
+@media(max-width:980px){
+  .action-grid{grid-template-columns:1fr}
+  .pathway{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .pathway{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
 <div class="shell">
-<nav class="nav"><div class="brand"><div class="logo">H</div>HealthODA Insight</div><div class="team-pill">TEAM 0514_Lab</div></nav>
-<section class="hero-plain"><div class="hero-badge"><span class="hero-dot"></span> KOICA 공공데이터 + World Bank 보건지표 기반 분석</div><h1>보건의료 ODA의 수요와 공백을 데이터로 찾다</h1><p>국가별 KOICA 보건지원 이력과 국제 보건지표를 결합해 보건의료 ODA 수요-지원 불균형 가능성을 탐색하고, 국가별 맞춤형 디지털헬스·보건사업 유형을 제안합니다.</p></section>
-<section class="overview-grid"><div class="card method-card"><span class="eyebrow">Enhanced Analysis Method</span><h2>고도화 분석 방식 요약</h2><p>KOICA 보건 ODA 사업 833건과 World Bank 보건지표를 결합하여 보건수요 점수, KOICA 보건지원 점수, 수요-지원 불균형 점수를 산출했습니다.</p><div class="method-steps"><div class="method-step"><b>1</b><span>KOICA 데이터와 보건지표 병합</span></div><div class="method-step"><b>2</b><span>산모·아동·감염병·의료자원 점수화</span></div><div class="method-step"><b>3</b><span>ML/설명가능성 기반 추천 근거 생성</span></div></div></div><aside class="metric-stack"><div class="card metric"><label>Filtered Health ODA Projects</label><strong>833</strong><p>KOICA ODA 실적보고 로데이터에서 보건·의료 관련 사업을 탐색적으로 필터링했습니다.</p></div><div class="card metric"><label>Enhanced Candidate Countries</label><strong>20</strong><p>보건지표와 KOICA 보건지원 수준을 결합해 우선검토 후보 국가를 도출했습니다.</p></div></aside></section>
-<section class="section"><div class="section-head"><div><span class="eyebrow">Priority Snapshot</span><h2>우선검토 상위 국가</h2></div><p class="muted">상위 국가는 정책 판단이 아니라 공공데이터 기반 추가 검토 후보입니다.</p></div><div class="priority-grid">
-        <article class="priority-card">
-          <div class="priority-top"><span class="rank">01</span><img class="flag-large" src="https://flagcdn.com/w80/so.png" alt="소말리아 국기" loading="lazy"></div>
-          <h3>소말리아</h3>
-          <p>모자보건·아동건강 디지털 모니터링</p>
-          <div class="priority-bottom"><span>고도화 불균형 점수</span><strong>89.7</strong></div>
-        </article>
-        
-        <article class="priority-card">
-          <div class="priority-top"><span class="rank">02</span><img class="flag-large" src="https://flagcdn.com/w80/cf.png" alt="중앙아프리카 국기" loading="lazy"></div>
-          <h3>중앙아프리카</h3>
-          <p>모자보건·아동건강 디지털 모니터링</p>
-          <div class="priority-bottom"><span>고도화 불균형 점수</span><strong>88.3</strong></div>
-        </article>
-        
-        <article class="priority-card">
-          <div class="priority-top"><span class="rank">03</span><img class="flag-large" src="https://flagcdn.com/w80/ss.png" alt="남수단 국기" loading="lazy"></div>
-          <h3>남수단</h3>
-          <p>모자보건·아동건강 디지털 모니터링</p>
-          <div class="priority-bottom"><span>고도화 불균형 점수</span><strong>84.7</strong></div>
-        </article>
-        </div></section>
-<section class="section table-card"><div class="table-title"><div><span class="eyebrow">Enhanced Recommendation Table</span><h2>보건지표 결합 국가별 추천 결과</h2></div><p class="muted">상위 12개 국가 표시</p></div><div class="table-wrap"><table><thead><tr><th>순위</th><th>국가</th><th>보건사업</th><th>보건수요</th><th>보건지원</th><th>불균형</th><th>추천 사업 유형</th><th>추천 근거</th></tr></thead><tbody>
-        <tr>
-          <td class="center-cell"><span class="table-rank">1</span></td>
-          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/so.png" alt="소말리아 국기" loading="lazy"><strong>소말리아</strong></div></td>
-          <td class="center-cell data-text">1</td>
-          <td class="center-cell data-text">84.7</td>
-          <td class="center-cell data-text">0.0</td>
-          <td class="center-cell"><span class="score-pill">89.7</span></td>
-          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
-          <td class="reason"><strong>산모사망률</strong> 563.0<br><strong>영아사망률</strong> 67.3<br><strong>기대수명</strong> 58.8<br><strong>의사 수</strong> 0.0<br><strong>병상 수</strong> 0.9<br><strong>보건수요 점수</strong> 84.7<br><strong>불균형 점수</strong> 89.7</td>
-        </tr>
-        
-        <tr>
-          <td class="center-cell"><span class="table-rank">2</span></td>
-          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/cf.png" alt="중앙아프리카 국기" loading="lazy"><strong>중앙아프리카</strong></div></td>
-          <td class="center-cell data-text">0</td>
-          <td class="center-cell data-text">83.6</td>
-          <td class="center-cell data-text">0.6</td>
-          <td class="center-cell"><span class="score-pill">88.3</span></td>
-          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
-          <td class="reason"><strong>산모사망률</strong> 692.0<br><strong>영아사망률</strong> 60.8<br><strong>기대수명</strong> 57.4<br><strong>의사 수</strong> 0.1<br><strong>병상 수</strong> 1.0<br><strong>DPT 예방접종률</strong> 40.0<br><strong>결핵 발생률</strong> 428.0<br><strong>보건수요 점수</strong> 83.6<br><strong>불균형 점수</strong> 88.3</td>
-        </tr>
-        
-        <tr>
-          <td class="center-cell"><span class="table-rank">3</span></td>
-          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/ss.png" alt="남수단 국기" loading="lazy"><strong>남수단</strong></div></td>
-          <td class="center-cell data-text">1</td>
-          <td class="center-cell data-text">74.4</td>
-          <td class="center-cell data-text">0.0</td>
-          <td class="center-cell"><span class="score-pill">84.7</span></td>
-          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
-          <td class="reason"><strong>산모사망률</strong> 692.0<br><strong>영아사망률</strong> 71.9<br><strong>기대수명</strong> 57.6<br><strong>의사 수</strong> 0.0<br><strong>DPT 예방접종률</strong> 73.0<br><strong>결핵 발생률</strong> 326.0<br><strong>보건수요 점수</strong> 74.4<br><strong>불균형 점수</strong> 84.7</td>
-        </tr>
-        
-        <tr>
-          <td class="center-cell"><span class="table-rank">4</span></td>
-          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/td.png" alt="차드 국기" loading="lazy"><strong>차드</strong></div></td>
-          <td class="center-cell data-text">2</td>
-          <td class="center-cell data-text">77.1</td>
-          <td class="center-cell data-text">0.0</td>
-          <td class="center-cell"><span class="score-pill">82.8</span></td>
-          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
-          <td class="reason"><strong>산모사망률</strong> 748.0<br><strong>영아사망률</strong> 58.0<br><strong>기대수명</strong> 55.1<br><strong>의사 수</strong> 0.1<br><strong>병상 수</strong> 0.1<br><strong>DPT 예방접종률</strong> 67.0<br><strong>결핵 발생률</strong> 120.0<br><strong>보건수요 점수</strong> 77.1<br><strong>불균형 점수</strong> 82.8</td>
-        </tr>
-        
-        <tr>
-          <td class="center-cell"><span class="table-rank">5</span></td>
-          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/ng.png" alt="나이지리아 국기" loading="lazy"><strong>나이지리아</strong></div></td>
-          <td class="center-cell data-text">10</td>
-          <td class="center-cell data-text">81.1</td>
-          <td class="center-cell data-text">8.8</td>
-          <td class="center-cell"><span class="score-pill">79.3</span></td>
-          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
-          <td class="reason"><strong>산모사망률</strong> 993.0<br><strong>영아사망률</strong> 70.1<br><strong>기대수명</strong> 54.5<br><strong>의사 수</strong> 0.4<br><strong>DPT 예방접종률</strong> 67.0<br><strong>결핵 발생률</strong> 219.0<br><strong>보건수요 점수</strong> 81.1<br><strong>불균형 점수</strong> 79.3</td>
-        </tr>
-        
-        <tr>
-          <td class="center-cell"><span class="table-rank">6</span></td>
-          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/gn.png" alt="기니 국기" loading="lazy"><strong>기니</strong></div></td>
-          <td class="center-cell data-text">1</td>
-          <td class="center-cell data-text">75.1</td>
-          <td class="center-cell data-text">0.1</td>
-          <td class="center-cell"><span class="score-pill">78.6</span></td>
-          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
-          <td class="reason"><strong>산모사망률</strong> 494.0<br><strong>영아사망률</strong> 61.4<br><strong>기대수명</strong> 60.7<br><strong>의사 수</strong> 0.2<br><strong>병상 수</strong> 0.3<br><strong>DPT 예방접종률</strong> 60.0<br><strong>결핵 발생률</strong> 178.0<br><strong>보건수요 점수</strong> 75.1<br><strong>불균형 점수</strong> 78.6</td>
-        </tr>
-        
-        <tr>
-          <td class="center-cell"><span class="table-rank">7</span></td>
-          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/mg.png" alt="마다가스카르 국기" loading="lazy"><strong>마다가스카르</strong></div></td>
-          <td class="center-cell data-text">2</td>
-          <td class="center-cell data-text">69.1</td>
-          <td class="center-cell data-text">4.1</td>
-          <td class="center-cell"><span class="score-pill">76.1</span></td>
-          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
-          <td class="reason"><strong>산모사망률</strong> 445.0<br><strong>영아사망률</strong> 43.7<br><strong>기대수명</strong> 63.6<br><strong>의사 수</strong> 0.2<br><strong>병상 수</strong> 0.3<br><strong>DPT 예방접종률</strong> 65.0<br><strong>결핵 발생률</strong> 220.0<br><strong>보건수요 점수</strong> 69.1<br><strong>불균형 점수</strong> 76.1</td>
-        </tr>
-        
-        <tr>
-          <td class="center-cell"><span class="table-rank">8</span></td>
-          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/ne.png" alt="니제르 국기" loading="lazy"><strong>니제르</strong></div></td>
-          <td class="center-cell data-text">1</td>
-          <td class="center-cell data-text">68.3</td>
-          <td class="center-cell data-text">5.6</td>
-          <td class="center-cell"><span class="score-pill">76.0</span></td>
-          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
-          <td class="reason"><strong>산모사망률</strong> 350.0<br><strong>영아사망률</strong> 66.9<br><strong>기대수명</strong> 61.2<br><strong>의사 수</strong> 0.0<br><strong>병상 수</strong> 0.3<br><strong>DPT 예방접종률</strong> 85.0<br><strong>결핵 발생률</strong> 83.0<br><strong>보건수요 점수</strong> 68.3<br><strong>불균형 점수</strong> 76.0</td>
-        </tr>
-        
-        <tr>
-          <td class="center-cell"><span class="table-rank">9</span></td>
-          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/ml.png" alt="말리 국기" loading="lazy"><strong>말리</strong></div></td>
-          <td class="center-cell data-text">0</td>
-          <td class="center-cell data-text">66.0</td>
-          <td class="center-cell data-text">1.1</td>
-          <td class="center-cell"><span class="score-pill">75.8</span></td>
-          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
-          <td class="reason"><strong>산모사망률</strong> 367.0<br><strong>영아사망률</strong> 49.3<br><strong>기대수명</strong> 60.4<br><strong>의사 수</strong> 0.2<br><strong>병상 수</strong> 0.2<br><strong>DPT 예방접종률</strong> 75.0<br><strong>결핵 발생률</strong> 52.0<br><strong>보건수요 점수</strong> 66.0<br><strong>불균형 점수</strong> 75.8</td>
-        </tr>
-        
-        <tr>
-          <td class="center-cell"><span class="table-rank">10</span></td>
-          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/cd.png" alt="콩고민주공화국 국기" loading="lazy"><strong>콩고민주공화국</strong></div></td>
-          <td class="center-cell data-text">0</td>
-          <td class="center-cell data-text">72.5</td>
-          <td class="center-cell data-text">29.8</td>
-          <td class="center-cell"><span class="score-pill">75.8</span></td>
-          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
-          <td class="reason"><strong>산모사망률</strong> 427.0<br><strong>영아사망률</strong> 57.2<br><strong>기대수명</strong> 61.9<br><strong>의사 수</strong> 0.2<br><strong>DPT 예방접종률</strong> 60.0<br><strong>결핵 발생률</strong> 385.0<br><strong>보건수요 점수</strong> 72.5<br><strong>불균형 점수</strong> 75.8</td>
-        </tr>
-        
-        <tr>
-          <td class="center-cell"><span class="table-rank">11</span></td>
-          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/lr.png" alt="라이베리아 국기" loading="lazy"><strong>라이베리아</strong></div></td>
-          <td class="center-cell data-text">1</td>
-          <td class="center-cell data-text">67.1</td>
-          <td class="center-cell data-text">3.2</td>
-          <td class="center-cell"><span class="score-pill">74.2</span></td>
-          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
-          <td class="reason"><strong>산모사망률</strong> 628.0<br><strong>영아사망률</strong> 63.6<br><strong>기대수명</strong> 62.2<br><strong>의사 수</strong> 0.2<br><strong>병상 수</strong> 1.6<br><strong>DPT 예방접종률</strong> 83.0<br><strong>결핵 발생률</strong> 215.0<br><strong>보건수요 점수</strong> 67.1<br><strong>불균형 점수</strong> 74.2</td>
-        </tr>
-        
-        <tr>
-          <td class="center-cell"><span class="table-rank">12</span></td>
-          <td class="country-cell-wrap"><div class="country-cell"><img class="flag-table-large" src="https://flagcdn.com/w80/gw.png" alt="기니비사우 국기" loading="lazy"><strong>기니비사우</strong></div></td>
-          <td class="center-cell data-text">0</td>
-          <td class="center-cell data-text">61.3</td>
-          <td class="center-cell data-text">0.2</td>
-          <td class="center-cell"><span class="score-pill">73.8</span></td>
-          <td class="service-one-line">모자보건·아동건강 디지털 모니터링</td>
-          <td class="reason"><strong>산모사망률</strong> 505.0<br><strong>영아사망률</strong> 43.4<br><strong>기대수명</strong> 64.1<br><strong>의사 수</strong> 0.3<br><strong>DPT 예방접종률</strong> 74.0<br><strong>결핵 발생률</strong> 178.0<br><strong>보건수요 점수</strong> 61.3<br><strong>불균형 점수</strong> 73.8</td>
-        </tr>
-        </tbody></table></div></section>
-<section class="note"><strong>해석상 유의사항</strong><br>본 모델은 KOICA 공공데이터와 국제 보건지표를 결합한 탐색적 의사결정 보조 모델입니다. 일부 국가는 World Bank 최신 보건지표가 제한적일 수 있으므로 최종 정책판단이 아니라 추가 검토 후보로 해석해야 합니다.</section>
+  <nav class="nav"><div class="brand"><div class="logo">H</div>HealthODA Insight</div><div class="team">TEAM 0514_Lab</div></nav>
+
+  <section class="hero">
+    <div class="badge"> 국가명을 검색하면 보건수요, KOICA 보건지원, 수요-지원 불균형 점수, 추천 사업 유형과 근거를 한 화면에서 확인가능</div>
+    <h1>모든 협력국의 보건의료 ODA 수요와 공백 검색</h1>
+  </section>
+
+  <section class="quick">
+    <div class="card search-card">
+      <span class="eyebrow">Country Search</span>
+      <h2>국가 검색 및 추천 리포트</h2>
+      <div class="search-row">
+        <input id="searchInput" placeholder="예: 소말리아, 남수단, 나이지리아, 마다가스카르" oninput="renderList()">
+        <button onclick="selectFirst()">검색</button>
+      </div>
+      <div class="chips">
+        <button class="chip active" data-filter="all" onclick="setFilter('all')">전체</button>
+        <button class="chip" data-filter="high" onclick="setFilter('high')">고위험</button>
+        <button class="chip" data-filter="maternal" onclick="setFilter('maternal')">모자보건</button>
+        <button class="chip" data-filter="infection" onclick="setFilter('infection')">감염병</button>
+        <button class="chip" data-filter="infra" onclick="setFilter('infra')">의료인프라</button>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="card metric"><label>Filtered Health ODA Projects</label><strong>833</strong><p>KOICA ODA 실적보고 로데이터에서 추출한 보건·의료 관련 사업 수</p></div>
+      <div class="card metric"><label>Searchable Countries</label><strong id="countryCount">-</strong><p>분석 데이터셋 내 검색 가능한 국가 수</p></div>
+    </div>
+  </section>
+
+  <section class="main-grid">
+    <aside class="card list-card">
+      <h3>국가 목록</h3>
+      <div id="countryList" class="country-list"></div>
+    </aside>
+
+    <main class="card detail">
+      <div id="detailPanel"></div>
+    </main>
+  </section>
+
+  <section class="card detail section">
+    <span class="eyebrow">Country Compare</span>
+    <h2>국가 간 비교</h2>
+    <div class="compare">
+      <div class="select-box"><select id="compareA" onchange="renderCompare()"></select></div>
+      <div class="select-box"><select id="compareB" onchange="renderCompare()"></select></div>
+    </div>
+    <div id="compareTable"></div>
+  </section>
+
+    <section class="note-plain">
+    <div class="note-plain-title">해석상 유의사항</div>
+    <ul>
+      <li>본 서비스는 KOICA 공공데이터와 국제 보건지표를 결합한 탐색적 의사결정 보조 도구입니다.</li>
+      <li>우선검토 점수는 정책 판단을 확정하는 값이 아니라, 추가 검토가 필요한 국가와 사업 유형을 찾기 위한 참고 지표입니다.</li>
+    </ul>
+  </section>
 </div>
+
+<script>
+const DATA = [{"rank": 1, "country": "소말리아", "flag": "so", "wb_name": "Somalia, Fed. Rep.", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 1.0, "health_need_score": 84.67043228590552, "koica_health_support_score": 0.0, "vulnerability_score": 92.49004850617663, "gap_score": 89.6912498837922, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 58.816, "infant_mortality": 67.3, "under5_mortality": 104.3, "maternal_mortality": 563.0, "physicians_per_1000": 0.048, "hospital_beds_per_1000": 0.87, "dpt_immunization": null, "tb_incidence": null}, {"rank": 2, "country": "중앙아프리카", "flag": "cf", "wb_name": "Central African Republic", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 0.0, "health_need_score": 83.6344531398733, "koica_health_support_score": 0.6249826302729529, "vulnerability_score": 89.8997719496366, "gap_score": 88.34889568828488, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 57.408, "infant_mortality": 60.8, "under5_mortality": 92.6, "maternal_mortality": 692.0, "physicians_per_1000": 0.074, "hospital_beds_per_1000": 1.0, "dpt_immunization": 40.0, "tb_incidence": 428.0}, {"rank": 3, "country": "남수단", "flag": "ss", "wb_name": "South Sudan", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 1.0, "health_need_score": 74.38680247726542, "koica_health_support_score": 0.0239540942928039, "vulnerability_score": 95.35397237802133, "gap_score": 84.74644363814275, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 57.617, "infant_mortality": 71.9, "under5_mortality": 96.7, "maternal_mortality": 692.0, "physicians_per_1000": 0.041, "hospital_beds_per_1000": null, "dpt_immunization": 73.0, "tb_incidence": 326.0}, {"rank": 4, "country": "차드", "flag": "td", "wb_name": "Chad", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 2.0, "health_need_score": 77.05830309049797, "koica_health_support_score": 0.0171414392059553, "vulnerability_score": 81.75688128231732, "gap_score": 82.81785873251204, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 55.069, "infant_mortality": 58.0, "under5_mortality": 100.6, "maternal_mortality": 748.0, "physicians_per_1000": 0.085, "hospital_beds_per_1000": 0.15, "dpt_immunization": 67.0, "tb_incidence": 120.0}, {"rank": 5, "country": "나이지리아", "flag": "ng", "wb_name": "Nigeria", "region": "Sub-Saharan Africa", "income": "LMIC", "health_project_count": 10.0, "health_need_score": 81.09401912813414, "koica_health_support_score": 8.750300248138958, "vulnerability_score": 65.74817119037421, "gap_score": 79.28869326843954, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 54.462, "infant_mortality": 70.1, "under5_mortality": 116.8, "maternal_mortality": 993.0, "physicians_per_1000": 0.38, "hospital_beds_per_1000": null, "dpt_immunization": 67.0, "tb_incidence": 219.0}, {"rank": 6, "country": "기니", "flag": "gn", "wb_name": "Guinea", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 1.0, "health_need_score": 75.14727688817014, "koica_health_support_score": 0.1316662531017369, "vulnerability_score": 69.01568246904922, "gap_score": 78.55858965513553, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 60.74, "infant_mortality": 61.4, "under5_mortality": 95.0, "maternal_mortality": 494.0, "physicians_per_1000": 0.21, "hospital_beds_per_1000": 0.3, "dpt_immunization": 60.0, "tb_incidence": 178.0}, {"rank": 7, "country": "마다가스카르", "flag": "mg", "wb_name": "Madagascar", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 2.0, "health_need_score": 69.09501993239631, "koica_health_support_score": 4.149400744416874, "vulnerability_score": 75.51948939927519, "gap_score": 76.05225316375339, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 63.632, "infant_mortality": 43.7, "under5_mortality": 63.6, "maternal_mortality": 445.0, "physicians_per_1000": 0.172, "hospital_beds_per_1000": 0.32, "dpt_immunization": 65.0, "tb_incidence": 220.0}, {"rank": 8, "country": "니제르", "flag": "ne", "wb_name": "Niger", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 1.0, "health_need_score": 68.34534536136293, "koica_health_support_score": 5.639970223325062, "vulnerability_score": 78.12561132805052, "gap_score": 75.99334873609723, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 61.183, "infant_mortality": 66.9, "under5_mortality": 113.5, "maternal_mortality": 350.0, "physicians_per_1000": 0.038, "hospital_beds_per_1000": 0.28, "dpt_immunization": 85.0, "tb_incidence": 83.0}, {"rank": 9, "country": "말리", "flag": "ml", "wb_name": "Mali", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 0.0, "health_need_score": 66.04687164136536, "koica_health_support_score": 1.0637183622828783, "vulnerability_score": 78.76370210043113, "gap_score": 75.80396125540216, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 60.439, "infant_mortality": 49.3, "under5_mortality": 76.2, "maternal_mortality": 367.0, "physicians_per_1000": 0.188, "hospital_beds_per_1000": 0.25, "dpt_immunization": 75.0, "tb_incidence": 52.0}, {"rank": 10, "country": "콩고민주공화국", "flag": "cd", "wb_name": "Congo, Dem. Rep.", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 0.0, "health_need_score": 72.54412149384706, "koica_health_support_score": 29.776674937965257, "vulnerability_score": 87.22640086892463, "gap_score": 75.75053205125398, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 61.895, "infant_mortality": 57.2, "under5_mortality": 91.3, "maternal_mortality": 427.0, "physicians_per_1000": 0.208, "hospital_beds_per_1000": null, "dpt_immunization": 60.0, "tb_incidence": 385.0}, {"rank": 11, "country": "라이베리아", "flag": "lr", "wb_name": "Liberia", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 1.0, "health_need_score": 67.10729704022184, "koica_health_support_score": 3.178951612903226, "vulnerability_score": 71.58124694266502, "gap_score": 74.16853478520763, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 62.163, "infant_mortality": 63.6, "under5_mortality": 87.3, "maternal_mortality": 628.0, "physicians_per_1000": 0.178, "hospital_beds_per_1000": 1.59, "dpt_immunization": 83.0, "tb_incidence": 215.0}, {"rank": 12, "country": "기니비사우", "flag": "gw", "wb_name": "Guinea-Bissau", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 0.0, "health_need_score": 61.33391494345135, "koica_health_support_score": 0.2282630272952854, "vulnerability_score": 80.58520390293673, "gap_score": 73.83430158917336, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 64.085, "infant_mortality": 43.4, "under5_mortality": 69.7, "maternal_mortality": 505.0, "physicians_per_1000": 0.252, "hospital_beds_per_1000": null, "dpt_immunization": 74.0, "tb_incidence": 178.0}, {"rank": 13, "country": "베냉", "flag": "bj", "wb_name": "Benin", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 0.0, "health_need_score": 69.17610507890736, "koica_health_support_score": 0.0881923076923077, "vulnerability_score": 62.43179850430141, "gap_score": 73.63716895793594, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 60.774, "infant_mortality": 46.5, "under5_mortality": 77.2, "maternal_mortality": 518.0, "physicians_per_1000": 0.216, "hospital_beds_per_1000": 0.43, "dpt_immunization": 69.0, "tb_incidence": 42.0}, {"rank": 14, "country": "파푸아뉴기니", "flag": "", "wb_name": "Papua New Guinea", "region": "East Asia & Pacific", "income": "LMIC", "health_project_count": 3.0, "health_need_score": 70.1697254530738, "koica_health_support_score": 7.510039702233251, "vulnerability_score": 65.55052983558804, "gap_score": 73.47897351764095, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 66.134, "infant_mortality": 32.2, "under5_mortality": 40.6, "maternal_mortality": 189.0, "physicians_per_1000": 0.061, "hospital_beds_per_1000": 0.62, "dpt_immunization": 35.0, "tb_incidence": 647.0}, {"rank": 15, "country": "모잠비크", "flag": "mz", "wb_name": "Mozambique", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 5.0, "health_need_score": 63.77789354561966, "koica_health_support_score": 1.6977158808933004, "vulnerability_score": 74.96230139292298, "gap_score": 73.47887362214291, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 63.611, "infant_mortality": 44.9, "under5_mortality": 61.7, "maternal_mortality": 99.0, "physicians_per_1000": 0.175, "hospital_beds_per_1000": 0.74, "dpt_immunization": 70.0, "tb_incidence": 361.0}, {"rank": 16, "country": "예멘", "flag": "ye", "wb_name": "Yemen, Rep.", "region": "Middle East & North Africa", "income": "LDC", "health_project_count": 1.0, "health_need_score": 62.306073157110056, "koica_health_support_score": 1.822571960297767, "vulnerability_score": 76.56858822833348, "gap_score": 73.04597290143435, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 69.295, "infant_mortality": 34.9, "under5_mortality": 39.5, "maternal_mortality": 118.0, "physicians_per_1000": 0.098, "hospital_beds_per_1000": 0.46, "dpt_immunization": 46.0, "tb_incidence": 38.0}, {"rank": 17, "country": "시에라리온", "flag": "sl", "wb_name": "Sierra Leone", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 4.0, "health_need_score": 61.98505637892536, "koica_health_support_score": 2.5155111662531016, "vulnerability_score": 70.58033339419681, "gap_score": 71.23376212370754, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 61.786, "infant_mortality": 56.3, "under5_mortality": 93.8, "maternal_mortality": 354.0, "physicians_per_1000": 0.134, "hospital_beds_per_1000": null, "dpt_immunization": 91.0, "tb_incidence": 380.0}, {"rank": 18, "country": "부룬디", "flag": "bi", "wb_name": "Burundi", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 5.0, "health_need_score": 56.112496419728565, "koica_health_support_score": 0.7926327543424319, "vulnerability_score": 80.48936868795442, "gap_score": 70.82568865197084, "service": "의료인프라·의료인력 역량강화", "life_expectancy": 63.651, "infant_mortality": 31.4, "under5_mortality": 48.7, "maternal_mortality": 392.0, "physicians_per_1000": 0.078, "hospital_beds_per_1000": 0.69, "dpt_immunization": 89.0, "tb_incidence": 86.0}, {"rank": 19, "country": "레소토", "flag": "", "wb_name": "Lesotho", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 0.0, "health_need_score": 65.41699801749921, "koica_health_support_score": 0.7078908188585609, "vulnerability_score": 56.072449703239535, "gap_score": 69.85588317166274, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 57.375, "infant_mortality": 58.4, "under5_mortality": 61.3, "maternal_mortality": 478.0, "physicians_per_1000": 0.235, "hospital_beds_per_1000": null, "dpt_immunization": 90.0, "tb_incidence": 584.0}, {"rank": 20, "country": "앙골라", "flag": "", "wb_name": "Angola", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 2.0, "health_need_score": 61.81353790990358, "koica_health_support_score": 0.3414181141439206, "vulnerability_score": 62.67031039393362, "gap_score": 69.5967398261016, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 64.617, "infant_mortality": 33.0, "under5_mortality": 50.5, "maternal_mortality": 183.0, "physicians_per_1000": 0.244, "hospital_beds_per_1000": 0.75, "dpt_immunization": 66.0, "tb_incidence": 383.0}, {"rank": 21, "country": "부르키나파소", "flag": "bf", "wb_name": "Burkina Faso", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 2.0, "health_need_score": 58.88080449480215, "koica_health_support_score": 2.2315620347394542, "vulnerability_score": 69.53477627109748, "gap_score": 69.32182413296766, "service": "의료인프라·의료인력 역량강화", "life_expectancy": 61.092, "infant_mortality": 44.9, "under5_mortality": 77.4, "maternal_mortality": 242.0, "physicians_per_1000": 0.148, "hospital_beds_per_1000": 0.2, "dpt_immunization": 91.0, "tb_incidence": 58.0}, {"rank": 22, "country": "감비아", "flag": "", "wb_name": null, "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 1.0, "health_need_score": null, "koica_health_support_score": 0.0, "vulnerability_score": 55.87626938093511, "gap_score": 69.11338856665458, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 23, "country": "아이티", "flag": "ht", "wb_name": "Haiti", "region": "Latin America & Caribbean", "income": "LDC", "health_project_count": 1.0, "health_need_score": 60.03660108129939, "koica_health_support_score": 1.738647642679901, "vulnerability_score": 65.62304165379453, "gap_score": 69.07816147962731, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 64.936, "infant_mortality": 40.1, "under5_mortality": 54.4, "maternal_mortality": 328.0, "physicians_per_1000": 0.292, "hospital_beds_per_1000": 4.9, "dpt_immunization": 54.0, "tb_incidence": 185.0}, {"rank": 24, "country": "토고", "flag": "tg", "wb_name": "Togo", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 0.0, "health_need_score": 57.86376149423523, "koica_health_support_score": 0.4883647642679901, "vulnerability_score": 67.56723131186175, "gap_score": 68.61920369694121, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 62.74, "infant_mortality": 35.9, "under5_mortality": 58.1, "maternal_mortality": 349.0, "physicians_per_1000": 0.08, "hospital_beds_per_1000": 0.33, "dpt_immunization": 90.0, "tb_incidence": 47.0}, {"rank": 25, "country": "코트디부아르", "flag": "ci", "wb_name": null, "region": "Sub-Saharan Africa", "income": "LMIC", "health_project_count": 4.0, "health_need_score": null, "koica_health_support_score": 19.23076923076924, "vulnerability_score": 63.18427095575609, "gap_score": 68.45975889979849, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 26, "country": "적도기니", "flag": "", "wb_name": "Equatorial Guinea", "region": "Sub-Saharan Africa", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 61.45587963262728, "koica_health_support_score": 0.1286997518610421, "vulnerability_score": 58.4999805439348, "gap_score": 68.3999889835565, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 63.707, "infant_mortality": 49.2, "under5_mortality": 70.4, "maternal_mortality": 174.0, "physicians_per_1000": 0.153, "hospital_beds_per_1000": 2.1, "dpt_immunization": 74.0, "tb_incidence": 203.0}, {"rank": 27, "country": "에리트레아", "flag": "er", "wb_name": "Eritrea", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 0.0, "health_need_score": 49.62033215279601, "koica_health_support_score": 0.0625334987593052, "vulnerability_score": 81.76814881093317, "gap_score": 67.72071318701924, "service": "의료인프라·의료인력 역량강화", "life_expectancy": 68.624, "infant_mortality": 25.4, "under5_mortality": 35.4, "maternal_mortality": 291.0, "physicians_per_1000": 0.088, "hospital_beds_per_1000": 1.02, "dpt_immunization": 95.0, "tb_incidence": 149.0}, {"rank": 28, "country": "짐바브웨", "flag": "zw", "wb_name": "Zimbabwe", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 4.0, "health_need_score": 58.582449025098114, "koica_health_support_score": 2.8405918114143924, "vulnerability_score": 63.546512594056544, "gap_score": 67.53885675003522, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 62.775, "infant_mortality": 62.2, "under5_mortality": 64.2, "maternal_mortality": 358.0, "physicians_per_1000": 0.136, "hospital_beds_per_1000": 1.95, "dpt_immunization": 90.0, "tb_incidence": 209.0}, {"rank": 29, "country": "수단", "flag": "sd", "wb_name": "Sudan", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 2.0, "health_need_score": 65.67820351042596, "koica_health_support_score": 19.47890818858561, "vulnerability_score": 60.7537997354194, "gap_score": 67.41568022687201, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 66.331, "infant_mortality": 44.0, "under5_mortality": 63.1, "maternal_mortality": 256.0, "physicians_per_1000": 0.25, "hospital_beds_per_1000": 0.66, "dpt_immunization": 51.0, "tb_incidence": 50.0}, {"rank": 30, "country": "지부티", "flag": "", "wb_name": "Djibouti", "region": "Middle East & North Africa", "income": "LDC", "health_project_count": 0.0, "health_need_score": 61.93422551384472, "koica_health_support_score": 0.9312779156327544, "vulnerability_score": 51.05506656228122, "gap_score": 66.64133509005835, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 65.987, "infant_mortality": 44.4, "under5_mortality": 50.5, "maternal_mortality": 162.0, "physicians_per_1000": 0.211, "hospital_beds_per_1000": 1.4, "dpt_immunization": 72.0, "tb_incidence": 477.0}, {"rank": 31, "country": "말라위", "flag": "mw", "wb_name": "Malawi", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 7.0, "health_need_score": 53.83023046709899, "koica_health_support_score": 8.123208436724566, "vulnerability_score": 74.19290089996704, "gap_score": 66.5302102945513, "service": "의료인프라·의료인력 역량강화", "life_expectancy": 67.353, "infant_mortality": 38.4, "under5_mortality": 49.6, "maternal_mortality": 225.0, "physicians_per_1000": 0.054, "hospital_beds_per_1000": 1.3, "dpt_immunization": 91.0, "tb_incidence": 119.0}, {"rank": 32, "country": "콩고공화국", "flag": "cg", "wb_name": "Congo, Rep.", "region": "Sub-Saharan Africa", "income": "LMIC", "health_project_count": 0.0, "health_need_score": 54.82878208108488, "koica_health_support_score": 0.1151265508684863, "vulnerability_score": 62.60286374424167, "gap_score": 65.7835207704834, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 65.772, "infant_mortality": 27.7, "under5_mortality": 40.3, "maternal_mortality": 241.0, "physicians_per_1000": 0.173, "hospital_beds_per_1000": null, "dpt_immunization": 78.0, "tb_incidence": 298.0}, {"rank": 33, "country": "상투메프린시페", "flag": "", "wb_name": null, "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 0.0, "health_need_score": null, "koica_health_support_score": 0.0685570719602977, "vulnerability_score": 50.06495018614398, "gap_score": 65.0248980087127, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 34, "country": "카메룬", "flag": "cm", "wb_name": "Cameroon", "region": "Sub-Saharan Africa", "income": "LMIC", "health_project_count": 11.0, "health_need_score": 59.84756010955348, "koica_health_support_score": 17.866004962779154, "vulnerability_score": 60.45043486718058, "gap_score": 64.45556578449373, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 63.7, "infant_mortality": 41.3, "under5_mortality": 67.0, "maternal_mortality": 258.0, "physicians_per_1000": 0.136, "hospital_beds_per_1000": 2.65, "dpt_immunization": 75.0, "tb_incidence": 137.0}, {"rank": 35, "country": "잠비아", "flag": "zm", "wb_name": "Zambia", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 0.0, "health_need_score": 51.49628992449082, "koica_health_support_score": 1.9869478908188587, "vulnerability_score": 64.46333334414251, "gap_score": 64.04140321634182, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 66.349, "infant_mortality": 35.0, "under5_mortality": 49.1, "maternal_mortality": 85.0, "physicians_per_1000": 0.324, "hospital_beds_per_1000": 2.0, "dpt_immunization": 90.0, "tb_incidence": 283.0}, {"rank": 36, "country": "파키스탄", "flag": "pk", "wb_name": "Pakistan", "region": "South Asia", "income": "LMIC", "health_project_count": 2.0, "health_need_score": 57.352815126278806, "koica_health_support_score": 6.787186104218362, "vulnerability_score": 51.20061619096982, "gap_score": 62.98676514635213, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 67.649, "infant_mortality": 49.7, "under5_mortality": 57.8, "maternal_mortality": 155.0, "physicians_per_1000": 1.16, "hospital_beds_per_1000": 0.63, "dpt_immunization": 86.0, "tb_incidence": 267.0}, {"rank": 37, "country": "미얀마", "flag": "mm", "wb_name": "Myanmar", "region": "East Asia & Pacific", "income": "LDC", "health_project_count": 2.0, "health_need_score": 59.92352023970522, "koica_health_support_score": 12.531017369727046, "vulnerability_score": 47.258274098167504, "gap_score": 62.26630118243435, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 66.889, "infant_mortality": 33.8, "under5_mortality": 38.1, "maternal_mortality": 185.0, "physicians_per_1000": 0.757, "hospital_beds_per_1000": 1.07, "dpt_immunization": 71.0, "tb_incidence": 482.0}, {"rank": 38, "country": "스와질랜드", "flag": "", "wb_name": "Eswatini", "region": "Sub-Saharan Africa", "income": "LMIC", "health_project_count": 0.0, "health_need_score": 51.98033668204601, "koica_health_support_score": 1.4456761786600496, "vulnerability_score": 54.12631994018598, "gap_score": 61.8316299244398, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 64.123, "infant_mortality": 44.7, "under5_mortality": 46.2, "maternal_mortality": 118.0, "physicians_per_1000": 0.557, "hospital_beds_per_1000": 2.02, "dpt_immunization": 85.0, "tb_incidence": 326.0}, {"rank": 39, "country": "코모로", "flag": "", "wb_name": "Comoros", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 1.0, "health_need_score": 53.53028763914297, "koica_health_support_score": 0.0, "vulnerability_score": 49.07323108048626, "gap_score": 61.7099659716502, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 66.777, "infant_mortality": 36.0, "under5_mortality": 40.2, "maternal_mortality": 179.0, "physicians_per_1000": 0.424, "hospital_beds_per_1000": 2.16, "dpt_immunization": 75.0, "tb_incidence": 26.0}, {"rank": 40, "country": "키리바시", "flag": "", "wb_name": "Kiribati", "region": "East Asia & Pacific", "income": "LDC", "health_project_count": 1.0, "health_need_score": 57.90690767323313, "koica_health_support_score": 0.2972307692307692, "vulnerability_score": 31.968067572555128, "gap_score": 59.78136995957085, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 66.473, "infant_mortality": 39.8, "under5_mortality": 54.5, "maternal_mortality": 80.0, "physicians_per_1000": 0.193, "hospital_beds_per_1000": 1.86, "dpt_immunization": 90.0, "tb_incidence": 908.0}, {"rank": 41, "country": "르완다", "flag": "rw", "wb_name": "Rwanda", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 22.0, "health_need_score": 49.63294109408849, "koica_health_support_score": 15.136476426799009, "vulnerability_score": 61.56120636445453, "gap_score": 59.6611239075025, "service": "의료인프라·의료인력 역량강화", "life_expectancy": 67.785, "infant_mortality": 30.1, "under5_mortality": 38.8, "maternal_mortality": 229.0, "physicians_per_1000": 0.09, "hospital_beds_per_1000": 0.75, "dpt_immunization": 94.0, "tb_incidence": 62.0}, {"rank": 42, "country": "우간다", "flag": "ug", "wb_name": "Uganda", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 29.0, "health_need_score": 52.2671542847731, "koica_health_support_score": 26.674937965260547, "vulnerability_score": 63.76361686049167, "gap_score": 59.35285147869602, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 68.252, "infant_mortality": 36.2, "under5_mortality": 49.4, "maternal_mortality": 170.0, "physicians_per_1000": 0.191, "hospital_beds_per_1000": 0.5, "dpt_immunization": 91.0, "tb_incidence": 198.0}, {"rank": 43, "country": "가봉", "flag": "", "wb_name": "Gabon", "region": "Sub-Saharan Africa", "income": "UMIC", "health_project_count": 1.0, "health_need_score": 55.16324220158362, "koica_health_support_score": 0.1052679900744417, "vulnerability_score": 34.67823495191443, "gap_score": 58.98828835083472, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 68.337, "infant_mortality": 26.9, "under5_mortality": 33.8, "maternal_mortality": 233.0, "physicians_per_1000": 0.521, "hospital_beds_per_1000": 1.95, "dpt_immunization": 70.0, "tb_incidence": 380.0}, {"rank": 44, "country": "모리타니", "flag": "", "wb_name": "Mauritania", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 0.0, "health_need_score": 46.94333428495222, "koica_health_support_score": 2.764166253101737, "vulnerability_score": 54.70905298170184, "gap_score": 58.94326385152884, "service": "의료인프라·의료인력 역량강화", "life_expectancy": 68.484, "infant_mortality": 31.1, "under5_mortality": 38.1, "maternal_mortality": 381.0, "physicians_per_1000": 0.261, "hospital_beds_per_1000": null, "dpt_immunization": 90.0, "tb_incidence": 70.0}, {"rank": 45, "country": "시리아", "flag": "", "wb_name": "Syrian Arab Republic", "region": "Middle East & North Africa", "income": "LMIC", "health_project_count": 0.0, "health_need_score": 47.06632003024811, "koica_health_support_score": 2.4936004962779155, "vulnerability_score": 53.696523731953526, "gap_score": 58.81188685036926, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 72.12, "infant_mortality": 18.6, "under5_mortality": 20.1, "maternal_mortality": 20.0, "physicians_per_1000": 1.521, "hospital_beds_per_1000": 1.43, "dpt_immunization": 66.0, "tb_incidence": 23.0}, {"rank": 46, "country": "베네수엘라", "flag": "", "wb_name": null, "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 1.0, "health_need_score": null, "koica_health_support_score": 0.5193138957816378, "vulnerability_score": 40.9387098903243, "gap_score": 58.501302754492514, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 47, "country": "세네갈", "flag": "sn", "wb_name": "Senegal", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 10.0, "health_need_score": 51.88742342666378, "koica_health_support_score": 24.441687344913152, "vulnerability_score": 58.52702078761325, "gap_score": 58.281500612585766, "service": "의료인프라·의료인력 역량강화", "life_expectancy": 68.683, "infant_mortality": 30.0, "under5_mortality": 38.2, "maternal_mortality": 237.0, "physicians_per_1000": 0.109, "hospital_beds_per_1000": 0.71, "dpt_immunization": 92.0, "tb_incidence": 133.0}, {"rank": 48, "country": "케냐", "flag": "ke", "wb_name": "Kenya", "region": "Sub-Saharan Africa", "income": "LMIC", "health_project_count": 12.0, "health_need_score": 51.331507675485405, "koica_health_support_score": 22.084367245657567, "vulnerability_score": 57.834852290063615, "gap_score": 58.27416884490136, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 63.646, "infant_mortality": 34.7, "under5_mortality": 39.6, "maternal_mortality": 149.0, "physicians_per_1000": 0.289, "hospital_beds_per_1000": 1.33, "dpt_immunization": 93.0, "tb_incidence": 214.0}, {"rank": 49, "country": "아프가니스탄", "flag": "af", "wb_name": "Afghanistan", "region": "South Asia", "income": "LDC", "health_project_count": 0.0, "health_need_score": 68.53989679678571, "koica_health_support_score": 100.0, "vulnerability_score": 80.32524603887565, "gap_score": 57.77825474795105, "service": "모자보건·아동건강 디지털 모니터링", "life_expectancy": 66.035, "infant_mortality": 49.9, "under5_mortality": 54.9, "maternal_mortality": 521.0, "physicians_per_1000": 0.317, "hospital_beds_per_1000": 0.35, "dpt_immunization": 60.0, "tb_incidence": 204.0}, {"rank": 50, "country": "마이크로네시아", "flag": "", "wb_name": null, "region": "East Asia & Pacific", "income": "LMIC", "health_project_count": 0.0, "health_need_score": null, "koica_health_support_score": 0.0, "vulnerability_score": 38.19267855887353, "gap_score": 56.73487499121147, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 51, "country": "동티모르", "flag": "", "wb_name": "Timor-Leste", "region": "East Asia & Pacific", "income": "LDC", "health_project_count": 33.0, "health_need_score": 57.90567962362605, "koica_health_support_score": 35.111662531017366, "vulnerability_score": 47.08458077336383, "gap_score": 56.59693648013181, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 67.689, "infant_mortality": 35.7, "under5_mortality": 49.2, "maternal_mortality": 192.0, "physicians_per_1000": 0.752, "hospital_beds_per_1000": 0.38, "dpt_immunization": 83.0, "tb_incidence": 455.0}, {"rank": 52, "country": "인도", "flag": "", "wb_name": "India", "region": "South Asia", "income": "LMIC", "health_project_count": 2.0, "health_need_score": 45.22166050651983, "koica_health_support_score": 0.5114429280397023, "vulnerability_score": 44.67873914444568, "gap_score": 55.93930947908939, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 72.003, "infant_mortality": 24.5, "under5_mortality": 28.0, "maternal_mortality": 80.0, "physicians_per_1000": 0.723, "hospital_beds_per_1000": 1.59, "dpt_immunization": 91.0, "tb_incidence": 192.0}, {"rank": 53, "country": "나미비아", "flag": "", "wb_name": null, "region": "Sub-Saharan Africa", "income": "UMIC", "health_project_count": 0.0, "health_need_score": null, "koica_health_support_score": 0.2058126550868486, "vulnerability_score": 36.718027351952045, "gap_score": 55.64087534984037, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 54, "country": "온두라스", "flag": "", "wb_name": "Honduras", "region": "Latin America & Caribbean", "income": "LMIC", "health_project_count": 2.0, "health_need_score": 46.31372127662692, "koica_health_support_score": 2.8065471464019853, "vulnerability_score": 40.96587638915221, "gap_score": 55.15270637015246, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 72.884, "infant_mortality": 13.2, "under5_mortality": 15.5, "maternal_mortality": 47.0, "physicians_per_1000": 0.489, "hospital_beds_per_1000": 0.53, "dpt_immunization": 73.0, "tb_incidence": 38.0}, {"rank": 55, "country": "솔로몬군도", "flag": "", "wb_name": "Solomon Islands", "region": "East Asia & Pacific", "income": "LDC", "health_project_count": 0.0, "health_need_score": 43.99600208701749, "koica_health_support_score": 7.604380893300249, "vulnerability_score": 49.81819745682111, "gap_score": 55.13147433340485, "service": "의료인프라·의료인력 역량강화", "life_expectancy": 70.528, "infant_mortality": 16.9, "under5_mortality": 20.6, "maternal_mortality": 123.0, "physicians_per_1000": 0.238, "hospital_beds_per_1000": null, "dpt_immunization": 84.0, "tb_incidence": 97.0}, {"rank": 56, "country": "탄자니아", "flag": "tz", "wb_name": "Tanzania", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 37.0, "health_need_score": 54.76527163686737, "koica_health_support_score": 55.58312655086849, "vulnerability_score": 63.07451519963168, "gap_score": 54.77290289001128, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 66.995, "infant_mortality": 29.7, "under5_mortality": 38.5, "maternal_mortality": 276.0, "physicians_per_1000": 0.134, "hospital_beds_per_1000": 0.84, "dpt_immunization": 83.0, "tb_incidence": 183.0}, {"rank": 57, "country": "마샬군도", "flag": "", "wb_name": "Marshall Islands", "region": "East Asia & Pacific", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 48.77035196899126, "koica_health_support_score": 0.0, "vulnerability_score": 31.26385809312639, "gap_score": 54.63965810622679, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 66.945, "infant_mortality": 23.4, "under5_mortality": 27.6, "maternal_mortality": 155.0, "physicians_per_1000": 0.467, "hospital_beds_per_1000": 2.8, "dpt_immunization": 85.0, "tb_incidence": 928.0}, {"rank": 58, "country": "가이아나", "flag": "", "wb_name": null, "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 0.0, "health_need_score": null, "koica_health_support_score": 0.1222679900744417, "vulnerability_score": 35.17297184007527, "gap_score": 54.58439989103035, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 59, "country": "남아프리카공화국", "flag": "", "wb_name": "South Africa", "region": "Sub-Saharan Africa", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 46.6810949068453, "koica_health_support_score": 0.0102642679900744, "vulnerability_score": 35.20806697951204, "gap_score": 54.47456609004492, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 66.139, "infant_mortality": 24.3, "under5_mortality": 34.8, "maternal_mortality": 118.0, "physicians_per_1000": 0.794, "hospital_beds_per_1000": 2.25, "dpt_immunization": 79.0, "tb_incidence": 427.0}, {"rank": 60, "country": "이집트", "flag": "eg", "wb_name": null, "region": "Middle East & North Africa", "income": "LMIC", "health_project_count": 11.0, "health_need_score": null, "koica_health_support_score": 5.975960297766749, "vulnerability_score": 37.43457042904538, "gap_score": 54.41141121100174, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 61, "country": "레바논", "flag": "", "wb_name": "Lebanon", "region": "Middle East & North Africa", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 43.22306307285628, "koica_health_support_score": 1.0309950372208436, "vulnerability_score": 43.19501330574243, "gap_score": 54.36523900906239, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 77.817, "infant_mortality": 14.7, "under5_mortality": 17.0, "maternal_mortality": 15.0, "physicians_per_1000": 2.68, "hospital_beds_per_1000": 2.73, "dpt_immunization": 53.0, "tb_incidence": 12.0}, {"rank": 62, "country": "바누아투", "flag": "", "wb_name": "Vanuatu", "region": "East Asia & Pacific", "income": "LDC", "health_project_count": 0.0, "health_need_score": 44.256056589155705, "koica_health_support_score": 0.0029379652605459, "vulnerability_score": 34.486824422362275, "gap_score": 52.9619496365741, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 71.477, "infant_mortality": 14.7, "under5_mortality": 17.5, "maternal_mortality": 100.0, "physicians_per_1000": 0.164, "hospital_beds_per_1000": null, "dpt_immunization": 72.0, "tb_incidence": 45.0}, {"rank": 63, "country": "수리남", "flag": "", "wb_name": null, "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 0.0, "health_need_score": null, "koica_health_support_score": 0.3644392059553349, "vulnerability_score": 32.13913440551308, "gap_score": 52.38806232207255, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 64, "country": "리비아", "flag": "", "wb_name": "Libya", "region": "Middle East & North Africa", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 39.826160538766175, "koica_health_support_score": 0.229924317617866, "vulnerability_score": 41.5863481395773, "gap_score": 52.25499046769215, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 69.339, "infant_mortality": 16.3, "under5_mortality": 31.7, "maternal_mortality": 59.0, "physicians_per_1000": 2.042, "hospital_beds_per_1000": 3.5, "dpt_immunization": 73.0, "tb_incidence": 57.0}, {"rank": 65, "country": "이란", "flag": "", "wb_name": null, "region": "Middle East & North Africa", "income": "UMIC", "health_project_count": 1.0, "health_need_score": null, "koica_health_support_score": 0.9360062034739456, "vulnerability_score": 31.66762725960537, "gap_score": 51.886537220681575, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 66, "country": "니카라과", "flag": "", "wb_name": "Nicaragua", "region": "Latin America & Caribbean", "income": "LMIC", "health_project_count": 0.0, "health_need_score": 41.13122950400744, "koica_health_support_score": 0.7084987593052109, "vulnerability_score": 36.18135563374196, "gap_score": 51.52581538377854, "service": "의료인프라·의료인력 역량강화", "life_expectancy": 74.947, "infant_mortality": 12.0, "under5_mortality": 13.8, "maternal_mortality": 60.0, "physicians_per_1000": 0.682, "hospital_beds_per_1000": 0.97, "dpt_immunization": 89.0, "tb_incidence": 44.0}, {"rank": 67, "country": "투르크메니스탄", "flag": "", "wb_name": "Turkmenistan", "region": "Europe & Central Asia", "income": "UMIC", "health_project_count": 1.0, "health_need_score": 36.67222483665269, "koica_health_support_score": 0.0073399503722084, "vulnerability_score": 44.77683499811989, "gap_score": 51.36246441961451, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 70.073, "infant_mortality": 31.3, "under5_mortality": 40.2, "maternal_mortality": 5.0, "physicians_per_1000": 1.93, "hospital_beds_per_1000": 3.6, "dpt_immunization": 98.0, "tb_incidence": 41.0}, {"rank": 68, "country": "인도네시아", "flag": "id", "wb_name": "Indonesia", "region": "East Asia & Pacific", "income": "LMIC", "health_project_count": 18.0, "health_need_score": 47.43061406870751, "koica_health_support_score": 13.771712158808931, "vulnerability_score": 31.572007610197225, "gap_score": 51.225497208576655, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 71.146, "infant_mortality": 15.7, "under5_mortality": 18.4, "maternal_mortality": 140.0, "physicians_per_1000": 0.524, "hospital_beds_per_1000": 1.37, "dpt_immunization": 83.0, "tb_incidence": 388.0}, {"rank": 69, "country": "보츠와나", "flag": "", "wb_name": null, "region": "Sub-Saharan Africa", "income": "UMIC", "health_project_count": 2.0, "health_need_score": null, "koica_health_support_score": 0.1027295285359801, "vulnerability_score": 30.25211935350314, "gap_score": 51.1456646888914, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 70, "country": "에티오피아", "flag": "et", "wb_name": "Ethiopia", "region": "Sub-Saharan Africa", "income": "LDC", "health_project_count": 19.0, "health_need_score": 59.54980781981747, "koica_health_support_score": 92.3076923076923, "vulnerability_score": 63.64911551327977, "gap_score": 50.20313471768109, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 67.315, "infant_mortality": 38.7, "under5_mortality": 51.5, "maternal_mortality": 195.0, "physicians_per_1000": 0.143, "hospital_beds_per_1000": 0.33, "dpt_immunization": 70.0, "tb_incidence": 143.0}, {"rank": 71, "country": "아제르바이잔", "flag": "", "wb_name": "Azerbaijan", "region": "Europe & Central Asia", "income": "UMIC", "health_project_count": 3.0, "health_need_score": 40.04061107960524, "koica_health_support_score": 0.4123908188585607, "vulnerability_score": 32.079692020263444, "gap_score": 49.95978093507703, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 74.429, "infant_mortality": 13.2, "under5_mortality": 18.7, "maternal_mortality": 18.0, "physicians_per_1000": 3.185, "hospital_beds_per_1000": 3.68, "dpt_immunization": 51.0, "tb_incidence": 66.0}, {"rank": 72, "country": "부탄", "flag": "", "wb_name": "Bhutan", "region": "South Asia", "income": "LDC", "health_project_count": 4.0, "health_need_score": 39.410795398339765, "koica_health_support_score": 0.3453275434243176, "vulnerability_score": 33.140974491556925, "gap_score": 49.89211558329124, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 72.975, "infant_mortality": 14.3, "under5_mortality": 18.0, "maternal_mortality": 47.0, "physicians_per_1000": 0.553, "hospital_beds_per_1000": 2.16, "dpt_immunization": 99.0, "tb_incidence": 179.0}, {"rank": 73, "country": "과테말라", "flag": "", "wb_name": "Guatemala", "region": "Latin America & Caribbean", "income": "LMIC", "health_project_count": 1.0, "health_need_score": 41.480439951694486, "koica_health_support_score": 15.260545905707197, "vulnerability_score": 40.28628609910808, "gap_score": 49.83370431706755, "service": "의료인프라·의료인력 역량강화", "life_expectancy": 72.602, "infant_mortality": 17.7, "under5_mortality": 21.2, "maternal_mortality": 94.0, "physicians_per_1000": 1.281, "hospital_beds_per_1000": 0.45, "dpt_immunization": 88.0, "tb_incidence": 29.0}, {"rank": 74, "country": "벨리즈", "flag": "", "wb_name": "Belize", "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 39.62730091857576, "koica_health_support_score": 0.2663970223325062, "vulnerability_score": 30.52953762479393, "gap_score": 49.37412050694866, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 73.566, "infant_mortality": 10.9, "under5_mortality": 12.8, "maternal_mortality": 67.0, "physicians_per_1000": 1.086, "hospital_beds_per_1000": 1.0, "dpt_immunization": 85.0, "tb_incidence": 34.0}, {"rank": 75, "country": "모로코", "flag": "ma", "wb_name": "Morocco", "region": "Middle East & North Africa", "income": "LMIC", "health_project_count": 9.0, "health_need_score": 40.20304290089918, "koica_health_support_score": 7.055848635235732, "vulnerability_score": 32.947915922978055, "gap_score": 48.93748284919192, "service": "의료인프라·의료인력 역량강화", "life_expectancy": 75.313, "infant_mortality": 15.3, "under5_mortality": 16.3, "maternal_mortality": 70.0, "physicians_per_1000": 0.74, "hospital_beds_per_1000": 0.73, "dpt_immunization": 97.0, "tb_incidence": 97.0}, {"rank": 76, "country": "라오스", "flag": "la", "wb_name": "Lao PDR", "region": "East Asia & Pacific", "income": "LDC", "health_project_count": 28.0, "health_need_score": 53.113382243638405, "koica_health_support_score": 54.46650124069479, "vulnerability_score": 41.94078848404872, "gap_score": 48.804257106874346, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 68.964, "infant_mortality": 28.2, "under5_mortality": 30.5, "maternal_mortality": 112.0, "physicians_per_1000": 0.331, "hospital_beds_per_1000": 1.71, "dpt_immunization": 74.0, "tb_incidence": 132.0}, {"rank": 77, "country": "도미니카연방", "flag": "", "wb_name": "Dominica", "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 42.02446413632512, "koica_health_support_score": 0.1072022332506203, "vulnerability_score": 22.83813747228381, "gap_score": 48.80154919639965, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 71.132, "infant_mortality": 33.1, "under5_mortality": 35.4, "maternal_mortality": 36.0, "physicians_per_1000": 1.158, "hospital_beds_per_1000": 3.97, "dpt_immunization": 56.0, "tb_incidence": 6.0}, {"rank": 78, "country": "알제리", "flag": "dz", "wb_name": "Algeria", "region": "Middle East & North Africa", "income": "UMIC", "health_project_count": 2.0, "health_need_score": 37.92427308535351, "koica_health_support_score": 0.1419838709677419, "vulnerability_score": 29.555469076129857, "gap_score": 48.21882069178335, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 76.261, "infant_mortality": 19.7, "under5_mortality": 22.0, "maternal_mortality": 62.0, "physicians_per_1000": 1.66, "hospital_beds_per_1000": 1.61, "dpt_immunization": 92.0, "tb_incidence": 55.0}, {"rank": 79, "country": "가나", "flag": "gh", "wb_name": "Ghana", "region": "Sub-Saharan Africa", "income": "LMIC", "health_project_count": 25.0, "health_need_score": 48.64705452737382, "koica_health_support_score": 45.53349875930521, "vulnerability_score": 41.56863237903956, "gap_score": 48.04133833295445, "service": "의료인프라·의료인력 역량강화", "life_expectancy": 65.498, "infant_mortality": 28.4, "under5_mortality": 37.2, "maternal_mortality": 234.0, "physicians_per_1000": 0.266, "hospital_beds_per_1000": 0.69, "dpt_immunization": 95.0, "tb_incidence": 129.0}, {"rank": 80, "country": "도미니카공화국", "flag": "", "wb_name": "Dominican Republic", "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 17.0, "health_need_score": 41.90660668649539, "koica_health_support_score": 9.293583126550867, "vulnerability_score": 26.72823395054327, "gap_score": 47.87197553989811, "service": "의료인프라·의료인력 역량강화", "life_expectancy": 73.72, "infant_mortality": 28.4, "under5_mortality": 31.5, "maternal_mortality": 124.0, "physicians_per_1000": 2.426, "hospital_beds_per_1000": 0.75, "dpt_immunization": 90.0, "tb_incidence": 50.0}, {"rank": 81, "country": "카보베르데", "flag": "", "wb_name": "Cabo Verde", "region": "Sub-Saharan Africa", "income": "LMIC", "health_project_count": 0.0, "health_need_score": 36.77029949982943, "koica_health_support_score": 0.1911476426799007, "vulnerability_score": 30.68851280048384, "gap_score": 47.857563396491166, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 76.059, "infant_mortality": 11.0, "under5_mortality": 11.6, "maternal_mortality": 40.0, "physicians_per_1000": 0.73, "hospital_beds_per_1000": 2.21, "dpt_immunization": 93.0, "tb_incidence": 53.0}, {"rank": 82, "country": "키르기스스탄", "flag": "kg", "wb_name": "Kyrgyz Republic", "region": "Europe & Central Asia", "income": "LMIC", "health_project_count": 20.0, "health_need_score": 37.57327171405789, "koica_health_support_score": 1.87222952853598, "vulnerability_score": 30.0449167620779, "gap_score": 47.80208272754412, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 72.2487804878049, "infant_mortality": 15.0, "under5_mortality": 17.0, "maternal_mortality": 42.0, "physicians_per_1000": 1.568, "hospital_beds_per_1000": 3.73, "dpt_immunization": 86.0, "tb_incidence": 131.0}, {"rank": 83, "country": "자메이카", "flag": "", "wb_name": "Jamaica", "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 39.04379993480622, "koica_health_support_score": 1.525939205955335, "vulnerability_score": 24.708151195835413, "gap_score": 47.34593992191121, "service": "의료인프라·의료인력 역량강화", "life_expectancy": 71.479, "infant_mortality": 16.7, "under5_mortality": 18.1, "maternal_mortality": 130.0, "physicians_per_1000": 0.46, "hospital_beds_per_1000": 1.65, "dpt_immunization": 99.0, "tb_incidence": 4.3}, {"rank": 84, "country": "타지키스탄", "flag": "tj", "wb_name": "Tajikistan", "region": "Europe & Central Asia", "income": "LMIC", "health_project_count": 2.0, "health_need_score": 34.877566459695174, "koica_health_support_score": 0.5550893300248139, "vulnerability_score": 31.2833899983966, "gap_score": 46.89249118642654, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 71.79, "infant_mortality": 24.0, "under5_mortality": 28.8, "maternal_mortality": 14.0, "physicians_per_1000": 1.87, "hospital_beds_per_1000": 4.04, "dpt_immunization": 96.0, "tb_incidence": 76.0}, {"rank": 85, "country": "세인트빈센트", "flag": "", "wb_name": null, "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 0.0, "health_need_score": null, "koica_health_support_score": 0.4830843672456575, "vulnerability_score": 23.725055432372503, "gap_score": 46.46261349248705, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 86, "country": "피지", "flag": "", "wb_name": "Fiji", "region": "East Asia & Pacific", "income": "UMIC", "health_project_count": 19.0, "health_need_score": 40.86894036257526, "koica_health_support_score": 14.640198511166252, "vulnerability_score": 26.14521143033281, "gap_score": 46.08618035476635, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 67.316, "infant_mortality": 23.5, "under5_mortality": 29.2, "maternal_mortality": 30.0, "physicians_per_1000": 0.813, "hospital_beds_per_1000": 1.89, "dpt_immunization": 97.0, "tb_incidence": 72.0}, {"rank": 87, "country": "사모아", "flag": "", "wb_name": "Samoa", "region": "East Asia & Pacific", "income": "UMIC", "health_project_count": 2.0, "health_need_score": 36.52636888835392, "koica_health_support_score": 2.203590570719603, "vulnerability_score": 25.345701751891774, "gap_score": 45.98521021242368, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 71.698, "infant_mortality": 12.6, "under5_mortality": 15.3, "maternal_mortality": 101.0, "physicians_per_1000": 0.561, "hospital_beds_per_1000": null, "dpt_immunization": 83.0, "tb_incidence": 6.0}, {"rank": 88, "country": "터키", "flag": "", "wb_name": null, "region": "Europe & Central Asia", "income": "UMIC", "health_project_count": 0.0, "health_need_score": null, "koica_health_support_score": 0.0, "vulnerability_score": 22.60075727505176, "gap_score": 45.82053009253623, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 89, "country": "태국", "flag": "", "wb_name": "Thailand", "region": "East Asia & Pacific", "income": "UMIC", "health_project_count": 12.0, "health_need_score": 35.665616125651894, "koica_health_support_score": 1.5274615384615384, "vulnerability_score": 24.051976359987627, "gap_score": 45.32359065141315, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 76.412, "infant_mortality": 7.9, "under5_mortality": 9.2, "maternal_mortality": 34.0, "physicians_per_1000": 0.541, "hospital_beds_per_1000": 2.39, "dpt_immunization": 92.0, "tb_incidence": 149.0}, {"rank": 90, "country": "멕시코", "flag": "", "wb_name": "Mexico", "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 36.46966704360893, "koica_health_support_score": 1.3386749379652607, "vulnerability_score": 21.900512901616946, "gap_score": 45.265710111796096, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 75.069, "infant_mortality": 12.4, "under5_mortality": 13.4, "maternal_mortality": 42.0, "physicians_per_1000": 2.588, "hospital_beds_per_1000": 1.01, "dpt_immunization": 85.0, "tb_incidence": 28.0}, {"rank": 91, "country": "에콰도르", "flag": "", "wb_name": "Ecuador", "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 15.0, "health_need_score": 40.01139738238372, "koica_health_support_score": 17.741935483870968, "vulnerability_score": 26.60405833075269, "gap_score": 45.10889604622503, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 77.392, "infant_mortality": 11.1, "under5_mortality": 13.0, "maternal_mortality": 55.0, "physicians_per_1000": 2.313, "hospital_beds_per_1000": 1.32, "dpt_immunization": 70.0, "tb_incidence": 59.0}, {"rank": 92, "country": "엘살바도르", "flag": "", "wb_name": "El Salvador", "region": "Latin America & Caribbean", "income": "LMIC", "health_project_count": 11.0, "health_need_score": 35.857024105414254, "koica_health_support_score": 11.304160049627791, "vulnerability_score": 30.435285200508343, "gap_score": 45.06935254817937, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 72.099, "infant_mortality": 9.2, "under5_mortality": 10.4, "maternal_mortality": 39.0, "physicians_per_1000": 1.616, "hospital_beds_per_1000": 1.21, "dpt_immunization": 96.0, "tb_incidence": 86.0}, {"rank": 93, "country": "세인트루시아", "flag": "", "wb_name": "St. Lucia", "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 2.0, "health_need_score": 35.36101427967266, "koica_health_support_score": 0.3217109181141439, "vulnerability_score": 22.450749982258447, "gap_score": 44.99690316576175, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 72.697, "infant_mortality": 16.0, "under5_mortality": 17.5, "maternal_mortality": 44.0, "physicians_per_1000": 4.234, "hospital_beds_per_1000": 1.09, "dpt_immunization": 74.0, "tb_incidence": 1.1}, {"rank": 94, "country": "튀니지", "flag": "tn", "wb_name": "Tunisia", "region": "Middle East & North Africa", "income": "LMIC", "health_project_count": 9.0, "health_need_score": 35.141648559334925, "koica_health_support_score": 0.5053163771712159, "vulnerability_score": 22.94595557887577, "gap_score": 44.96333232691891, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 76.508, "infant_mortality": 10.5, "under5_mortality": 12.9, "maternal_mortality": 36.0, "physicians_per_1000": 1.315, "hospital_beds_per_1000": 1.82, "dpt_immunization": 97.0, "tb_incidence": 38.0}, {"rank": 95, "country": "방글라데시", "flag": "bd", "wb_name": "Bangladesh", "region": "South Asia", "income": "LDC", "health_project_count": 19.0, "health_need_score": 45.57160677915593, "koica_health_support_score": 62.28287841191067, "vulnerability_score": 48.032744269433856, "gap_score": 44.61599411351209, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 74.672, "infant_mortality": 24.4, "under5_mortality": 30.6, "maternal_mortality": 115.0, "physicians_per_1000": 0.722, "hospital_beds_per_1000": 0.92, "dpt_immunization": 97.0, "tb_incidence": 221.0}, {"rank": 96, "country": "캄보디아", "flag": "kh", "wb_name": "Cambodia", "region": "East Asia & Pacific", "income": "LDC", "health_project_count": 41.0, "health_need_score": 49.77026449461229, "koica_health_support_score": 83.12655086848635, "vulnerability_score": 55.38841920366596, "gap_score": 44.59544009925598, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 70.668, "infant_mortality": 17.0, "under5_mortality": 19.1, "maternal_mortality": 137.0, "physicians_per_1000": 0.211, "hospital_beds_per_1000": 0.73, "dpt_immunization": 84.0, "tb_incidence": 276.0}, {"rank": 97, "country": "볼리비아", "flag": "bo", "wb_name": "Bolivia", "region": "Latin America & Caribbean", "income": "LMIC", "health_project_count": 32.0, "health_need_score": 49.14527304092076, "koica_health_support_score": 53.84615384615385, "vulnerability_score": 31.800698774256382, "gap_score": 44.21084409683975, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 68.581, "infant_mortality": 14.9, "under5_mortality": 16.4, "maternal_mortality": 146.0, "physicians_per_1000": 1.284, "hospital_beds_per_1000": 1.49, "dpt_immunization": 67.0, "tb_incidence": 105.0}, {"rank": 98, "country": "네팔", "flag": "np", "wb_name": "Nepal", "region": "South Asia", "income": "LDC", "health_project_count": 23.0, "health_need_score": 44.72181513702572, "koica_health_support_score": 60.04962779156328, "vulnerability_score": 45.77946958949483, "gap_score": 44.0319401644252, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 70.354, "infant_mortality": 23.1, "under5_mortality": 26.1, "maternal_mortality": 142.0, "physicians_per_1000": 1.011, "hospital_beds_per_1000": 0.54, "dpt_immunization": 94.0, "tb_incidence": 231.0}, {"rank": 99, "country": "필리핀", "flag": "ph", "wb_name": "Philippines", "region": "East Asia & Pacific", "income": "LMIC", "health_project_count": 27.0, "health_need_score": 49.02862095093973, "koica_health_support_score": 58.56079404466501, "vulnerability_score": 34.119884823796234, "gap_score": 43.78355392003292, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 69.833, "infant_mortality": 22.0, "under5_mortality": 27.0, "maternal_mortality": 84.0, "physicians_per_1000": 0.792, "hospital_beds_per_1000": 0.97, "dpt_immunization": 89.0, "tb_incidence": 632.0}, {"rank": 100, "country": "브라질", "flag": "", "wb_name": "Brazil", "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 30.08116740212247, "koica_health_support_score": 0.0, "vulnerability_score": 28.65674840823901, "gap_score": 43.70882917322712, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 75.848, "infant_mortality": 12.4, "under5_mortality": 14.4, "maternal_mortality": 67.0, "physicians_per_1000": 2.357, "hospital_beds_per_1000": 2.52, "dpt_immunization": 90.0, "tb_incidence": 49.0}, {"rank": 101, "country": "그레나다", "flag": "", "wb_name": null, "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 0.0, "health_need_score": null, "koica_health_support_score": 0.2138238213399503, "vulnerability_score": 19.31785372745442, "gap_score": 43.4583504628161, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 102, "country": "통가", "flag": "", "wb_name": "Tonga", "region": "East Asia & Pacific", "income": "UMIC", "health_project_count": 1.0, "health_need_score": 32.899063847477734, "koica_health_support_score": 0.2687245657568238, "vulnerability_score": 21.155135914797487, "gap_score": 43.32952418166076, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 72.895, "infant_mortality": 8.0, "under5_mortality": 9.8, "maternal_mortality": 67.0, "physicians_per_1000": 1.014, "hospital_beds_per_1000": 2.48, "dpt_immunization": 99.0, "tb_incidence": 7.6}, {"rank": 103, "country": "몰도바", "flag": "", "wb_name": "Moldova", "region": "Europe & Central Asia", "income": "LMIC", "health_project_count": 1.0, "health_need_score": 30.42791371364683, "koica_health_support_score": 0.0532059553349875, "vulnerability_score": 24.39207193678862, "gap_score": 42.82272933563592, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 71.198, "infant_mortality": 14.9, "under5_mortality": 16.2, "maternal_mortality": 19.0, "physicians_per_1000": 4.016, "hospital_beds_per_1000": 5.54, "dpt_immunization": 87.0, "tb_incidence": 70.0}, {"rank": 104, "country": "말레이시아", "flag": "", "wb_name": "Malaysia", "region": "East Asia & Pacific", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 31.63094750895577, "koica_health_support_score": 0.1266910669975186, "vulnerability_score": 18.60988753546349, "gap_score": 42.02415480039204, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 76.657, "infant_mortality": 6.9, "under5_mortality": 8.3, "maternal_mortality": 26.0, "physicians_per_1000": 2.341, "hospital_beds_per_1000": 1.96, "dpt_immunization": 95.0, "tb_incidence": 97.0}, {"rank": 105, "country": "팔레스타인", "flag": "ps", "wb_name": "West Bank and Gaza", "region": "Middle East & North Africa", "income": "LMIC", "health_project_count": 0.0, "health_need_score": 43.41714537044074, "koica_health_support_score": 11.226307692307692, "vulnerability_score": 0.8894536213468869, "gap_score": 41.85653182061759, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 65.17, "infant_mortality": 16.8, "under5_mortality": 41.9, "maternal_mortality": 16.0, "physicians_per_1000": 2.168, "hospital_beds_per_1000": 1.3, "dpt_immunization": 88.0, "tb_incidence": 0.4}, {"rank": 106, "country": "우크라이나", "flag": "", "wb_name": "Ukraine", "region": "Europe & Central Asia", "income": "LMIC", "health_project_count": 5.0, "health_need_score": 28.49395912776472, "koica_health_support_score": 1.928606699751861, "vulnerability_score": 25.04742715867522, "gap_score": 41.54781296998903, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 73.422, "infant_mortality": 7.8, "under5_mortality": 8.0, "maternal_mortality": 15.0, "physicians_per_1000": 3.531, "hospital_beds_per_1000": 6.14, "dpt_immunization": 83.0, "tb_incidence": 89.0}, {"rank": 107, "country": "요르단", "flag": "jo", "wb_name": "Jordan", "region": "Middle East & North Africa", "income": "LMIC", "health_project_count": 7.0, "health_need_score": 32.649780139517254, "koica_health_support_score": 22.45657568238213, "vulnerability_score": 31.56218166339655, "gap_score": 41.35660935610721, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 77.814, "infant_mortality": 12.3, "under5_mortality": 13.3, "maternal_mortality": 31.0, "physicians_per_1000": 2.851, "hospital_beds_per_1000": 1.41, "dpt_immunization": 96.0, "tb_incidence": 3.3}, {"rank": 108, "country": "콜롬비아", "flag": "co", "wb_name": "Colombia", "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 13.0, "health_need_score": 34.44447750853187, "koica_health_support_score": 27.543424317617863, "vulnerability_score": 30.572666017605624, "gap_score": 41.07894427057037, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 77.725, "infant_mortality": 10.8, "under5_mortality": 11.9, "maternal_mortality": 59.0, "physicians_per_1000": 2.535, "hospital_beds_per_1000": 1.7, "dpt_immunization": 90.0, "tb_incidence": 46.0}, {"rank": 109, "country": "보스니아-헤르체고비나", "flag": "", "wb_name": null, "region": "Europe & Central Asia", "income": "UMIC", "health_project_count": 0.0, "health_need_score": null, "koica_health_support_score": 0.659470223325062, "vulnerability_score": 16.035561995163537, "gap_score": 41.02705232961696, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 110, "country": "중국", "flag": "", "wb_name": null, "region": "East Asia & Pacific", "income": "UMIC", "health_project_count": 0.0, "health_need_score": null, "koica_health_support_score": 5.844423076923077, "vulnerability_score": 17.788128519895427, "gap_score": 40.69836304084988, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 111, "country": "파나마", "flag": "", "wb_name": null, "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 0.0, "health_need_score": null, "koica_health_support_score": 1.816377171215881, "vulnerability_score": 15.79495760555189, "gap_score": 40.51155717252156, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 112, "country": "모리셔스", "flag": "", "wb_name": "Mauritius", "region": "Sub-Saharan Africa", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 31.840622061449395, "koica_health_support_score": 0.0763970223325062, "vulnerability_score": 10.977962861244755, "gap_score": 40.24155344464186, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 73.4121951219512, "infant_mortality": 13.8, "under5_mortality": 15.4, "maternal_mortality": 66.0, "physicians_per_1000": 1.436, "hospital_beds_per_1000": 3.8, "dpt_immunization": 96.0, "tb_incidence": 12.0}, {"rank": 113, "country": "몰디브", "flag": "", "wb_name": "Maldives", "region": "South Asia", "income": "UMIC", "health_project_count": 1.0, "health_need_score": 21.41149173378027, "koica_health_support_score": 0.3159975186104218, "vulnerability_score": 33.24631448329668, "gap_score": 40.02469957068124, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 81.041, "infant_mortality": 5.0, "under5_mortality": 5.7, "maternal_mortality": 32.0, "physicians_per_1000": 2.235, "hospital_beds_per_1000": 4.56, "dpt_immunization": 98.0, "tb_incidence": 36.0}, {"rank": 114, "country": "스리랑카", "flag": "lk", "wb_name": "Sri Lanka", "region": "South Asia", "income": "LMIC", "health_project_count": 19.0, "health_need_score": 32.04007947831543, "koica_health_support_score": 24.937965260545905, "vulnerability_score": 29.20933673216559, "gap_score": 39.9367848440057, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 77.483, "infant_mortality": 5.3, "under5_mortality": 6.1, "maternal_mortality": 18.0, "physicians_per_1000": 1.136, "hospital_beds_per_1000": 3.93, "dpt_immunization": 99.0, "tb_incidence": 57.0}, {"rank": 115, "country": "조지아", "flag": "", "wb_name": "Georgia", "region": "Europe & Central Asia", "income": "LMIC", "health_project_count": 0.0, "health_need_score": 25.839647934240585, "koica_health_support_score": 0.0407270471464019, "vulnerability_score": 22.37931019717785, "gap_score": 39.79848850369751, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 74.496, "infant_mortality": 7.6, "under5_mortality": 8.8, "maternal_mortality": 20.0, "physicians_per_1000": 5.642, "hospital_beds_per_1000": 4.04, "dpt_immunization": 88.0, "tb_incidence": 51.0}, {"rank": 116, "country": "몬테네그로", "flag": "", "wb_name": "Montenegro", "region": "Europe & Central Asia", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 32.37987781532033, "koica_health_support_score": 0.0077828784119106, "vulnerability_score": 7.722762959706934, "gap_score": 39.73806696267053, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 77.5878048780488, "infant_mortality": 2.0, "under5_mortality": 2.5, "maternal_mortality": 6.0, "physicians_per_1000": 2.783, "hospital_beds_per_1000": 3.82, "dpt_immunization": 81.0, "tb_incidence": 17.0}, {"rank": 117, "country": "북마케도니아", "flag": "", "wb_name": "North Macedonia", "region": "Europe & Central Asia", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 28.777933776397845, "koica_health_support_score": 0.0077828784119106, "vulnerability_score": 14.510365962106874, "gap_score": 39.45389849186316, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 75.3160975609756, "infant_mortality": 3.0, "under5_mortality": 3.4, "maternal_mortality": 3.0, "physicians_per_1000": 2.944, "hospital_beds_per_1000": 4.74, "dpt_immunization": 86.0, "tb_incidence": 11.0}, {"rank": 118, "country": "알바니아", "flag": "", "wb_name": "Albania", "region": "Europe & Central Asia", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 28.54092622808323, "koica_health_support_score": 0.0838734491315136, "vulnerability_score": 12.942151388895912, "gap_score": 38.916272582843455, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 79.602, "infant_mortality": 8.3, "under5_mortality": 9.4, "maternal_mortality": 7.0, "physicians_per_1000": 1.879, "hospital_beds_per_1000": 2.9, "dpt_immunization": 97.0, "tb_incidence": 15.0}, {"rank": 119, "country": "우즈베키스탄", "flag": "uz", "wb_name": "Uzbekistan", "region": "Europe & Central Asia", "income": "LMIC", "health_project_count": 24.0, "health_need_score": 25.28247108976335, "koica_health_support_score": 31.265508684863523, "vulnerability_score": 44.9212315948791, "gap_score": 38.88256526111692, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 72.388, "infant_mortality": 13.1, "under5_mortality": 13.7, "maternal_mortality": 26.0, "physicians_per_1000": 2.805, "hospital_beds_per_1000": 4.89, "dpt_immunization": 99.0, "tb_incidence": 54.0}, {"rank": 120, "country": "아르메니아", "flag": "", "wb_name": "Armenia", "region": "Europe & Central Asia", "income": "LMIC", "health_project_count": 1.0, "health_need_score": 25.68850374977973, "koica_health_support_score": 0.1997382133995037, "vulnerability_score": 18.07346533657786, "gap_score": 38.607095753843424, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 77.4658536585366, "infant_mortality": 8.9, "under5_mortality": 10.0, "maternal_mortality": 19.0, "physicians_per_1000": 3.36, "hospital_beds_per_1000": 4.24, "dpt_immunization": 94.0, "tb_incidence": 21.0}, {"rank": 121, "country": "아르헨티나", "flag": "", "wb_name": null, "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 0.0, "health_need_score": null, "koica_health_support_score": 0.0952766749379652, "vulnerability_score": 11.383503659008856, "gap_score": 37.93986955882481, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 122, "country": "파라과이", "flag": "py", "wb_name": "Paraguay", "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 24.0, "health_need_score": 33.918823207603694, "koica_health_support_score": 41.43920595533499, "vulnerability_score": 28.320722580656287, "gap_score": 37.44769221827911, "service": "예방접종 추적·지역보건 알림 시스템", "life_expectancy": 73.844, "infant_mortality": 15.0, "under5_mortality": 16.9, "maternal_mortality": 58.0, "physicians_per_1000": 3.893, "hospital_beds_per_1000": 1.04, "dpt_immunization": 71.0, "tb_incidence": 76.0}, {"rank": 123, "country": "코스타리카", "flag": "", "wb_name": "Costa Rica", "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 26.98748327677361, "koica_health_support_score": 1.945394540942928, "vulnerability_score": 9.745744942877543, "gap_score": 36.89047312975629, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 80.799, "infant_mortality": 8.8, "under5_mortality": 10.1, "maternal_mortality": 24.0, "physicians_per_1000": 2.687, "hospital_beds_per_1000": 1.14, "dpt_immunization": 99.0, "tb_incidence": 9.5}, {"rank": 124, "country": "투발루", "flag": "", "wb_name": "Tuvalu", "region": "East Asia & Pacific", "income": "LDC", "health_project_count": 1.0, "health_need_score": 28.457042368746382, "koica_health_support_score": 0.1083387096774193, "vulnerability_score": 4.066073697585768, "gap_score": 36.64622398527148, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 67.105, "infant_mortality": 17.0, "under5_mortality": 19.8, "maternal_mortality": 170.0, "physicians_per_1000": 1.346, "hospital_beds_per_1000": null, "dpt_immunization": 94.0, "tb_incidence": 163.0}, {"rank": 125, "country": "안티구아 바부다", "flag": "", "wb_name": "Antigua and Barbuda", "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 21.853215173355206, "koica_health_support_score": 0.1703325062034739, "vulnerability_score": 17.31288353589471, "gap_score": 36.31342272807835, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 77.598, "infant_mortality": 7.2, "under5_mortality": 9.3, "maternal_mortality": 35.0, "physicians_per_1000": 2.917, "hospital_beds_per_1000": 3.42, "dpt_immunization": 97.0, "tb_incidence": 1.1}, {"rank": 126, "country": "세르비아", "flag": "", "wb_name": "Serbia", "region": "Europe & Central Asia", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 22.73974521950448, "koica_health_support_score": 0.3601265508684863, "vulnerability_score": 14.29496255180333, "gap_score": 36.0085751985046, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 76.1414634146341, "infant_mortality": 4.5, "under5_mortality": 5.4, "maternal_mortality": 11.0, "physicians_per_1000": 3.099, "hospital_beds_per_1000": 5.78, "dpt_immunization": 93.0, "tb_incidence": 20.0}, {"rank": 127, "country": "몽골", "flag": "mn", "wb_name": "Mongolia", "region": "East Asia & Pacific", "income": "LMIC", "health_project_count": 38.0, "health_need_score": 30.003391292155506, "koica_health_support_score": 26.923076923076923, "vulnerability_score": 18.77638754554902, "gap_score": 35.81134671245739, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 72.1224390243902, "infant_mortality": 11.4, "under5_mortality": 13.6, "maternal_mortality": 41.0, "physicians_per_1000": 4.13, "hospital_beds_per_1000": 8.58, "dpt_immunization": 96.0, "tb_incidence": 448.0}, {"rank": 128, "country": "팔라우", "flag": "", "wb_name": "Palau", "region": "East Asia & Pacific", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 26.544587282264605, "koica_health_support_score": 0.8896104218362283, "vulnerability_score": 4.2128603104212905, "gap_score": 35.474815998483614, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 69.269, "infant_mortality": 19.0, "under5_mortality": 21.9, "maternal_mortality": 89.0, "physicians_per_1000": 1.808, "hospital_beds_per_1000": 4.34, "dpt_immunization": 97.0, "tb_incidence": 85.0}, {"rank": 129, "country": "이라크", "flag": "iq", "wb_name": "Iraq", "region": "Middle East & North Africa", "income": "UMIC", "health_project_count": 5.0, "health_need_score": 40.02898704867639, "koica_health_support_score": 92.80397022332508, "vulnerability_score": 46.56197139174932, "gap_score": 35.095641680044324, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 72.324, "infant_mortality": 20.7, "under5_mortality": 22.5, "maternal_mortality": 66.0, "physicians_per_1000": 1.022, "hospital_beds_per_1000": 1.06, "dpt_immunization": 91.0, "tb_incidence": 23.0}, {"rank": 130, "country": "페루", "flag": "pe", "wb_name": "Peru", "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 21.0, "health_need_score": 38.1095898777127, "koica_health_support_score": 63.27543424317618, "vulnerability_score": 24.97278021838936, "gap_score": 34.54838263870409, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 77.74, "infant_mortality": 11.3, "under5_mortality": 13.3, "maternal_mortality": 51.0, "physicians_per_1000": 1.688, "hospital_beds_per_1000": 1.56, "dpt_immunization": 84.0, "tb_incidence": 149.0}, {"rank": 131, "country": "카자흐스탄", "flag": "", "wb_name": "Kazakhstan", "region": "Europe & Central Asia", "income": "UMIC", "health_project_count": 1.0, "health_need_score": 23.128807780281683, "koica_health_support_score": 10.820212158808932, "vulnerability_score": 15.418125546241932, "gap_score": 34.41133323395363, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 74.402, "infant_mortality": 7.6, "under5_mortality": 9.6, "maternal_mortality": 10.0, "physicians_per_1000": 3.754, "hospital_beds_per_1000": 6.54, "dpt_immunization": 99.0, "tb_incidence": 49.0}, {"rank": 132, "country": "쿠바", "flag": "", "wb_name": "Cuba", "region": "Latin America & Caribbean", "income": "UMIC", "health_project_count": 1.0, "health_need_score": 13.286879972057166, "koica_health_support_score": 0.0, "vulnerability_score": 23.82147051014485, "gap_score": 33.263151612167654, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 78.085, "infant_mortality": 6.5, "under5_mortality": 8.2, "maternal_mortality": 35.0, "physicians_per_1000": 9.542, "hospital_beds_per_1000": 4.33, "dpt_immunization": 99.0, "tb_incidence": 8.1}, {"rank": 133, "country": "베트남", "flag": "vn", "wb_name": "Viet Nam", "region": "East Asia & Pacific", "income": "LMIC", "health_project_count": 39.0, "health_need_score": 45.00696214993095, "koica_health_support_score": 95.90570719602978, "vulnerability_score": 24.041047400696087, "gap_score": 31.58294959343009, "service": "감염병 대응·결핵 관리 대시보드", "life_expectancy": 74.588, "infant_mortality": 12.4, "under5_mortality": 17.8, "maternal_mortality": 48.0, "physicians_per_1000": 1.107, "hospital_beds_per_1000": 2.52, "dpt_immunization": 65.0, "tb_incidence": 185.0}, {"rank": 134, "country": "벨로루시", "flag": "", "wb_name": "Belarus", "region": "Europe & Central Asia", "income": "UMIC", "health_project_count": 0.0, "health_need_score": 13.95341373661548, "koica_health_support_score": 0.3986935483870968, "vulnerability_score": 14.716990369307226, "gap_score": 31.273886437787905, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 74.1837804878049, "infant_mortality": 1.9, "under5_mortality": 2.4, "maternal_mortality": 1.0, "physicians_per_1000": 4.717, "hospital_beds_per_1000": 9.77, "dpt_immunization": 98.0, "tb_incidence": 19.0}, {"rank": 135, "country": "나우루", "flag": "", "wb_name": null, "region": "East Asia & Pacific", "income": "UMIC", "health_project_count": 0.0, "health_need_score": null, "koica_health_support_score": 0.032136476426799, "vulnerability_score": 1.0165184243964422, "gap_score": 30.70192195414947, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 136, "country": "코소보", "flag": "", "wb_name": "Kosovo", "region": "Europe & Central Asia", "income": "LMIC", "health_project_count": 0.0, "health_need_score": 8.772235270655072, "koica_health_support_score": 0.0, "vulnerability_score": 0.3811944091486658, "gap_score": 24.920028001147458, "service": "기존 보건사업 성과 모니터링", "life_expectancy": 78.033, "infant_mortality": 8.3, "under5_mortality": 9.1, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 137, "country": "쿡제도", "flag": "", "wb_name": null, "region": null, "income": "UMIC", "health_project_count": 0.0, "health_need_score": null, "koica_health_support_score": 0.1976848635235731, "vulnerability_score": null, "gap_score": null, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}, {"rank": 138, "country": "니우에", "flag": "", "wb_name": null, "region": null, "income": "UMIC", "health_project_count": 0.0, "health_need_score": null, "koica_health_support_score": 0.1410037220843672, "vulnerability_score": null, "gap_score": null, "service": "기존 보건사업 성과 모니터링", "life_expectancy": null, "infant_mortality": null, "under5_mortality": null, "maternal_mortality": null, "physicians_per_1000": null, "hospital_beds_per_1000": null, "dpt_immunization": null, "tb_incidence": null}];
+let currentFilter = 'all';
+let selectedCountry = DATA[0]?.country || '';
+
+function flagUrl(code, size='w80') {
+  if (!code) return '';
+  return `https://flagcdn.com/${size}/${code}.png`;
+}
+function f(v, digits=1) {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return '-';
+  return Number(v).toFixed(digits);
+}
+function filteredData() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  return DATA.filter(d => {
+    const text = `${d.country} ${d.wb_name || ''} ${d.service || ''}`.toLowerCase();
+    const matchQ = !q || text.includes(q);
+    let matchF = true;
+    if (currentFilter === 'high') matchF = Number(d.gap_score || 0) >= 70;
+    if (currentFilter === 'maternal') matchF = (d.service || '').includes('모자') || Number(d.maternal_mortality || 0) >= 300;
+    if (currentFilter === 'infection') matchF = (d.service || '').includes('감염') || (d.service || '').includes('결핵') || Number(d.tb_incidence || 0) >= 150;
+    if (currentFilter === 'infra') matchF = (d.service || '').includes('인프라') || (d.service || '').includes('인력') || Number(d.hospital_beds_per_1000 || 99) < 1;
+    return matchQ && matchF;
+  });
+}
+function setFilter(filter) {
+  currentFilter = filter;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.filter === filter));
+  renderList();
+}
+function selectFirst() {
+  const list = filteredData();
+  if (list.length) selectCountry(list[0].country);
+}
+function renderList() {
+  const list = filteredData();
+  const box = document.getElementById('countryList');
+  document.getElementById('countryCount').textContent = DATA.length;
+  if (!list.length) {
+    box.innerHTML = '<p style="color:#66748b;font-size:13px;">검색 결과가 없습니다.</p>';
+    return;
+  }
+  box.innerHTML = list.slice(0, 80).map(d => `
+    <div class="country-item ${d.country === selectedCountry ? 'active' : ''}" onclick="selectCountry('${d.country.replaceAll("'", "\\'")}')">
+      <span class="rank">${d.rank}</span>
+      ${d.flag ? `<img class="flag-sm" src="${flagUrl(d.flag, 'w40')}" alt="${d.country} 국기">` : '<span>🌐</span>'}
+      <div><b>${d.country}</b><br><span>${d.service}</span></div>
+      <span class="score">${f(d.gap_score)}</span>
+    </div>
+  `).join('');
+}
+function selectCountry(country) {
+  selectedCountry = country;
+  renderList();
+  renderDetail();
+}
+function getSelected() {
+  return DATA.find(d => d.country === selectedCountry) || DATA[0];
+}
+function indicator(label, value, suffix='') {
+  const ok = !(value === null || value === undefined || Number.isNaN(Number(value)));
+  return `<div class="ind"><label>${label}</label><strong>${f(value)}${ok ? suffix : ''}</strong></div>`;
+}
+
+function levelText(d) {
+  const gap = Number(d.gap_score || 0);
+  if (gap >= 85) return '긴급 우선검토';
+  if (gap >= 70) return '우선검토';
+  if (gap >= 50) return '보완검토';
+  return '모니터링';
+}
+function storyText(d) {
+  const need = f(d.health_need_score);
+  const support = f(d.koica_health_support_score);
+  const gap = f(d.gap_score);
+  return `${d.country}은/는 보건수요 점수 ${need}, KOICA 보건지원 점수 ${support}, 수요-지원 불균형 점수 ${gap}로 나타났습니다. 따라서 단순 지원 규모 확대보다, ${d.service} 방향의 파일럿 사업을 우선 검토할 수 있습니다.`;
+}
+function actionItems(d) {
+  const service = d.service || '';
+  if (service.includes('모자') || Number(d.maternal_mortality || 0) >= 300) {
+    return ['임산부 등록 및 고위험군 추적', '영유아 예방접종·검진 누락 알림', '지역 보건소 방문 일정 관리', '산모·아동 지표 기반 성과 모니터링'];
+  }
+  if (service.includes('감염') || service.includes('결핵') || Number(d.tb_incidence || 0) >= 150) {
+    return ['감염병 의심 사례 지역별 기록', '결핵·감염병 추적 대시보드', '검사·치료 연계 현황 모니터링', '취약지역 조기경보 지표 구성'];
+  }
+  if (service.includes('인프라') || service.includes('인력') || Number(d.hospital_beds_per_1000 || 99) < 1) {
+    return ['의료기관·의료인력 부족지역 식별', '기초 장비 수요 우선순위화', '현지 의료인력 교육 콘텐츠 관리', '원격 자문·교육 파일럿 운영'];
+  }
+  if (service.includes('예방접종') || Number(d.dpt_immunization || 100) < 80) {
+    return ['예방접종 대상자 등록', '접종 누락 아동 알림', '지역별 접종률 추적', '보건소 접종 일정 안내'];
+  }
+  return ['기존 KOICA 보건사업 현황 점검', '성과지표 기반 모니터링', '유사 국가와 비교 분석', '신규 파일럿 사업 후보 도출'];
+}
+
+function renderDetail() {
+  const d = getSelected();
+  if (!d) return;
+  const flag = d.flag ? `<img class="flag-lg" src="${flagUrl(d.flag)}" alt="${d.country} 국기">` : '<div class="flag-lg" style="display:grid;place-items:center;">🌐</div>';
+  const actions = actionItems(d);
+  document.getElementById('detailPanel').innerHTML = `
+    <div class="detail-head">
+      <div class="detail-title">
+        ${flag}
+        <div>
+          <h2>${d.country}</h2>
+          <p>${d.region || '-'} · ${d.income || '-'} · Rank #${d.rank}</p>
+        </div>
+      </div>
+      <div class="badge-score"><label>${levelText(d)}</label><strong>${f(d.gap_score)}</strong></div>
+    </div>
+    <div class="story-card">
+      <span>Country Story</span>
+      <h3>${d.country} 우선검토 요약</h3>
+      <p>${storyText(d)}</p>
+      <div class="pathway">
+        <div class="path"><b>문제</b><small>보건수요와 개발취약성 지표를 통해 우선 이슈를 확인합니다.</small></div>
+        <div class="path"><b>공백</b><small>KOICA 보건지원 이력과 비교해 수요-지원 불균형을 탐색합니다.</small></div>
+        <div class="path"><b>추천</b><small>국가 특성에 맞는 보건의료·디지털헬스 사업 유형을 제안합니다.</small></div>
+        <div class="path"><b>활용</b><small>공모전, NGO, 스타트업, 연구자가 사업기획 근거로 활용합니다.</small></div>
+      </div>
+    </div>
+
+    <div class="reco"><span>Recommended Action</span><h3>${d.service}</h3></div>
+
+    <div class="action-grid">
+      <div class="action">
+        <b>사업 아이디어 카드</b>
+        <ul>${actions.map(a => `<li>${a}</li>`).join('')}</ul>
+      </div>
+      <div class="action">
+        <b>활용 가능 사용자</b>
+        <ul>
+          <li>예비창업가·디지털헬스 기업: 국가별 파일럿 후보 탐색</li>
+          <li>NGO·사회적기업: 신규 보건사업 기획 근거 확보</li>
+          <li>연구자·대학생: ODA/보건 데이터 분석 주제 발굴</li>
+          <li>KOICA·협력기관: 추가 검토 후보 국가 탐색</li>
+        </ul>
+      </div>
+    </div>
+    <div class="detail-grid">
+      ${indicator('보건수요 점수', d.health_need_score)}
+      ${indicator('KOICA 보건지원 점수', d.koica_health_support_score)}
+      ${indicator('개발취약성 점수', d.vulnerability_score)}
+      ${indicator('KOICA 보건사업 수', d.health_project_count, '건')}
+      ${indicator('산모사망률', d.maternal_mortality)}
+      ${indicator('영아사망률', d.infant_mortality)}
+      ${indicator('기대수명', d.life_expectancy, '세')}
+      ${indicator('의사 수', d.physicians_per_1000, '/1천명')}
+      ${indicator('병상 수', d.hospital_beds_per_1000, '/1천명')}
+      ${indicator('DPT 예방접종률', d.dpt_immunization, '%')}
+      ${indicator('결핵 발생률', d.tb_incidence)}
+    </div>
+    <div class="reason-box">
+      <h3>추천 근거</h3>
+      <div class="reason-lines">
+        <div><b>보건수요</b> ${f(d.health_need_score)}</div>
+        <div><b>기존 KOICA 보건지원</b> ${f(d.koica_health_support_score)}</div>
+        <div><b>모자보건 부담</b> 산모사망률 ${f(d.maternal_mortality)}, 영아사망률 ${f(d.infant_mortality)}</div>
+        <div><b>의료자원</b> 의사 수 ${f(d.physicians_per_1000)}, 병상 수 ${f(d.hospital_beds_per_1000)}</div>
+        <div><b>감염병/예방</b> 결핵 ${f(d.tb_incidence)}, DPT ${f(d.dpt_immunization)}%</div>
+        <div><b>추천 방향</b> ${d.service}</div>
+      </div>
+    </div>
+  `;
+}
+function initCompare() {
+  const a = document.getElementById('compareA');
+  const b = document.getElementById('compareB');
+  const opts = DATA.map(d => `<option value="${d.country}">${d.country}</option>`).join('');
+  a.innerHTML = opts; b.innerHTML = opts;
+  a.value = DATA[0]?.country || ''; b.value = DATA[1]?.country || DATA[0]?.country || '';
+  renderCompare();
+}
+function renderCompare() {
+  const ca = document.getElementById('compareA').value;
+  const cb = document.getElementById('compareB').value;
+  const a = DATA.find(d => d.country === ca);
+  const b = DATA.find(d => d.country === cb);
+  const rows = [
+    ['불균형 점수','gap_score'], ['보건수요 점수','health_need_score'], ['KOICA 보건지원','koica_health_support_score'],
+    ['산모사망률','maternal_mortality'], ['영아사망률','infant_mortality'], ['기대수명','life_expectancy'],
+    ['의사 수','physicians_per_1000'], ['병상 수','hospital_beds_per_1000'], ['DPT 예방접종률','dpt_immunization'], ['추천 사업 유형','service']
+  ];
+  document.getElementById('compareTable').innerHTML = `
+    <table class="compare-table">
+      <thead><tr><th>항목</th><th>${ca}</th><th>${cb}</th></tr></thead>
+      <tbody>${rows.map(([label,key]) => `<tr><td><b>${label}</b></td><td>${key==='service'?a[key]:f(a[key])}</td><td>${key==='service'?b[key]:f(b[key])}</td></tr>`).join('')}</tbody>
+    </table>
+  `;
+}
+renderList();
+selectCountry(selectedCountry);
+initCompare();
+</script>
 </body>
 </html>
