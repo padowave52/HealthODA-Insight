@@ -2079,6 +2079,25 @@ h1{font-size:clamp(29px,3.8vw,46px);letter-spacing:-.055em;}
   .detail-donut-box .chart-legend{width:100%!important;}
 }
 
+
+
+/* ===== Update: score text-only color levels + 5 news items ===== */
+.country-item .score{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:0!important;
+  min-width:42px;
+  text-align:right;
+  font-size:14px!important;
+  font-weight:950!important;
+  box-shadow:none!important;
+}
+.country-item .score.score-red{color:#dc2626!important;}
+.country-item .score.score-orange{color:#f97316!important;}
+.country-item .score.score-yellow{color:#ca8a04!important;}
+.country-item .score.score-green{color:#16a34a!important;}
+
 </style>
 </head>
 <body>
@@ -2721,6 +2740,14 @@ function addUnit(text, suffix='') {
 function percentMetricKey(key = '') {
   return ['maternal_mortality', 'infant_mortality', 'dpt_immunization', 'tb_incidence'].includes(key);
 }
+function scoreLevelClass(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return 'score-green';
+  if (n >= 80) return 'score-red';
+  if (n >= 50) return 'score-orange';
+  if (n >= 30) return 'score-yellow';
+  return 'score-green';
+}
 function filteredData() {
   const q = document.getElementById('searchInput').value.trim().toLowerCase();
   return DATA.filter(d => {
@@ -2756,7 +2783,7 @@ function renderList() {
       <span class="rank">${d.rank}</span>
       ${d.flag ? `<img class="flag-sm" src="${flagUrl(d.flag, 'w40')}" alt="${d.country} 국기">` : '<span>🌐</span>'}
       <div><b>${d.country}</b><br><span>${d.service}</span></div>
-      <span class="score">${f(d.gap_score)}</span>
+      <span class="score ${scoreLevelClass(d.gap_score)}">${f(d.gap_score)}</span>
     </div>
   `).join('');
 }
@@ -3129,7 +3156,7 @@ async function fetchCountryHealthNews(d) {
     for (const query of queryList) {
       try {
         const articles = uniqueArticles(await loadGdeltArticles(query, range));
-        if (articles.length) return articles.slice(0, 3);
+        if (articles.length) return articles.slice(0, 5);
       } catch (err) {
         console.warn('news query failed', err);
       }
@@ -3161,7 +3188,7 @@ function renderNewsItems(articles, d) {
       </div>
     `;
   }
-  return articles.slice(0, 3).map(article => {
+  return articles.slice(0, 5).map(article => {
     const title = escapeHTML(article.title || '제목 없음');
     const url = escapeHTML(article.url || '#');
     const domain = escapeHTML(article.domain || article.source || '뉴스');
@@ -3181,7 +3208,7 @@ async function renderCountryNews(d) {
   const newsTitle = document.querySelector('.detail-news-box h4');
   if (!box || !d) return;
   if (newsTitle) newsTitle.textContent = `${d.country} 최신 뉴스`;
-  if (dateBox) dateBox.textContent = `${getYesterdayNewsDateLabel()} · 정치·경제·보건의료 · 최신순 3건`;
+  if (dateBox) dateBox.textContent = `${getYesterdayNewsDateLabel()} · 정치·경제·보건의료 · 최신순 5건`;
   const seq = ++newsRequestSeq;
   box.innerHTML = '<div class="news-loading">뉴스를 불러오는 중입니다.</div>';
   try {
@@ -3556,11 +3583,11 @@ function renderDetail() {
 
       <aside class="news-box detail-news-box detail-inline-news">
         <h4>${d.country} 최신 뉴스</h4>
-        <p id="sidebarNewsDate" class="news-date">전날 기준 정치·경제·보건의료 최신순 3건</p>
+        <p id="sidebarNewsDate" class="news-date">전날 기준 정치·경제·보건의료 최신순 5건</p>
         <div id="countryNews" class="news-list">
           <div class="news-loading">뉴스를 불러오는 중입니다.</div>
         </div>
-        <p class="news-keyword">※ 선택 국가의 정치·경제·보건의료 관련 최신 뉴스 TOP 3를 표시합니다.</p>
+        <p class="news-keyword">※ 선택 국가의 정치·경제·보건의료 관련 최신 뉴스 TOP 5를 표시합니다.</p>
       </aside>
     </div>
   `;
