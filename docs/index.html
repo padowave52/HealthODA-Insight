@@ -1715,6 +1715,370 @@ h1{font-size:clamp(29px,3.8vw,46px);letter-spacing:-.055em;}
   .detail-head{padding:16px;}
 }
 
+
+
+/* ===== Requested layout update: compact metrics + larger score visuals ===== */
+.compact-top-dashboard{
+  grid-template-columns:1fr!important;
+  padding:16px!important;
+}
+.search-report-card{
+  min-height:0!important;
+}
+.search-head-row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:18px;
+}
+.search-title-block{min-width:0;}
+.mini-metrics{
+  display:flex;
+  gap:10px;
+  align-items:stretch;
+  flex:0 0 auto;
+}
+.mini-metric{
+  min-width:132px;
+  padding:11px 13px;
+  border:1.4px solid #cfdbea;
+  border-radius:16px;
+  background:linear-gradient(180deg,#ffffff,#f8fbff);
+  box-shadow:0 8px 18px rgba(15,31,56,.04);
+}
+.mini-metric span{
+  display:block;
+  margin:0 0 4px;
+  color:#65748a;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:-.02em;
+  text-transform:none;
+}
+.mini-metric strong{
+  display:block;
+  color:#10213d;
+  font-size:22px;
+  line-height:1.05;
+  font-weight:950;
+  letter-spacing:-.04em;
+}
+.mini-metric strong em{
+  font-style:normal;
+}
+.detail-visual-grid{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:stretch!important;
+}
+.detail-visual-column{
+  display:grid;
+  grid-template-rows:minmax(500px,auto) auto;
+  gap:16px;
+  min-width:0;
+}
+.detail-visual-column .map-card,
+.detail-visual-column .score-visual-card{
+  min-height:500px;
+  display:flex;
+  flex-direction:column;
+}
+.detail-visual-grid #countryMap{
+  height:430px!important;
+  min-height:390px!important;
+  flex:1 1 auto;
+}
+.detail-visual-column .score-visual-card{
+  padding:20px!important;
+}
+.detail-visual-column .score-visual-card p{
+  font-size:13.4px!important;
+}
+.radar-only-layout{
+  display:block!important;
+  flex:1;
+  margin-top:14px!important;
+}
+.radar-only-layout .radar-box,
+.detail-visual-column .radar-box{
+  height:100%;
+  min-height:390px;
+  display:flex;
+  flex-direction:column;
+  padding:18px!important;
+}
+.detail-visual-column .radar-svg-wrap{
+  flex:1;
+  min-height:285px;
+  padding:8px 0 0;
+}
+.detail-visual-column .radar-svg{
+  max-width:410px!important;
+}
+.detail-visual-column .radar-label{
+  font-size:11.6px;
+}
+.detail-visual-column .radar-value{
+  font-size:10.8px;
+}
+.detail-visual-column .radar-mini-list{
+  grid-template-columns:repeat(2,1fr)!important;
+  gap:8px 10px!important;
+  margin-top:10px!important;
+}
+.detail-visual-column .radar-mini-list div{
+  font-size:12.5px!important;
+  padding:9px 10px!important;
+}
+.detail-donut-box,
+.detail-bars-box{
+  min-height:210px!important;
+  padding:18px!important;
+  border:1.4px solid #d1dcea!important;
+  border-radius:22px!important;
+  background:#ffffff!important;
+  box-shadow:0 10px 24px rgba(15,31,56,.045)!important;
+}
+.detail-donut-box .donut-chart{
+  width:150px!important;
+  height:150px!important;
+  flex-basis:150px!important;
+}
+.detail-donut-box .donut-center strong{
+  font-size:28px!important;
+}
+.detail-bars-box .bar-row{
+  grid-template-columns:118px 1fr 48px!important;
+  gap:10px!important;
+}
+.detail-bars-box .bar-row label,
+.detail-bars-box .bar-row strong{
+  font-size:12.6px!important;
+}
+.detail-bars-box .bar-track{
+  height:13px!important;
+}
+@media(max-width:1100px){
+  .detail-visual-grid{grid-template-columns:1fr!important;}
+  .detail-visual-column{grid-template-rows:auto auto;}
+  .detail-visual-column .map-card,
+  .detail-visual-column .score-visual-card{min-height:auto;}
+  .detail-visual-grid #countryMap{height:360px!important;min-height:330px!important;}
+}
+@media(max-width:720px){
+  .search-head-row{flex-direction:column;}
+  .mini-metrics{width:100%;display:grid;grid-template-columns:1fr 1fr;}
+  .mini-metric{min-width:0;}
+  .detail-visual-column .radar-mini-list{grid-template-columns:1fr!important;}
+  .detail-bars-box .bar-row{grid-template-columns:104px 1fr 44px!important;}
+}
+
+
+
+/* ===== Layout fine tuning: match map height + vertical donut legend ===== */
+.detail-visual-column{
+  grid-template-rows:560px auto!important;
+}
+.detail-visual-column .map-card,
+.detail-visual-column .score-visual-card{
+  min-height:560px!important;
+  height:560px!important;
+}
+.detail-visual-grid #countryMap{
+  flex:1 1 auto!important;
+  height:auto!important;
+  min-height:0!important;
+}
+.detail-visual-column .radar-box{
+  min-height:0!important;
+}
+.detail-visual-column .radar-svg-wrap{
+  min-height:0!important;
+}
+.detail-donut-box{
+  min-height:0!important;
+  padding:16px 18px!important;
+}
+.detail-donut-box .donut-wrap{
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+}
+.detail-donut-box .donut-chart{
+  width:146px!important;
+  height:146px!important;
+  flex-basis:146px!important;
+}
+.detail-donut-box .chart-legend{
+  width:100%!important;
+  max-width:320px!important;
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:7px!important;
+  flex:0 0 auto!important;
+}
+.detail-donut-box .chart-legend div{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:10px!important;
+  padding:8px 10px!important;
+  border:1px solid #e2e9f3!important;
+  border-radius:12px!important;
+  background:#f8fbff!important;
+  font-size:14px!important;
+  line-height:1.25!important;
+}
+.detail-donut-box .chart-legend b{
+  font-size:14px!important;
+  font-weight:900!important;
+}
+.detail-donut-box .chart-legend em{
+  font-style:normal!important;
+  color:#10213d!important;
+  font-size:15px!important;
+  font-weight:950!important;
+  letter-spacing:-.02em!important;
+}
+.detail-donut-box .viz-note{
+  margin-top:10px!important;
+  font-size:12.8px!important;
+  line-height:1.45!important;
+}
+@media(max-width:1100px){
+  .detail-visual-column{grid-template-rows:auto auto!important;}
+  .detail-visual-column .map-card,
+  .detail-visual-column .score-visual-card{height:auto!important;min-height:auto!important;}
+  .detail-visual-grid #countryMap{height:360px!important;min-height:330px!important;}
+}
+
+
+/* ===== Final tuning: left donut + auto-height score column ===== */
+.detail-visual-grid{
+  align-items:start!important;
+}
+.detail-visual-column{
+  display:grid!important;
+  grid-template-rows:auto auto!important;
+  gap:16px!important;
+  align-content:start!important;
+}
+.detail-visual-column .map-card,
+.detail-visual-column .score-visual-card{
+  height:auto!important;
+  min-height:0!important;
+}
+.detail-visual-grid #countryMap{
+  height:430px!important;
+  min-height:430px!important;
+  flex:0 0 auto!important;
+}
+.detail-visual-column .score-visual-card{
+  overflow:visible!important;
+}
+.radar-only-layout{
+  flex:0 0 auto!important;
+  display:block!important;
+  margin-top:14px!important;
+}
+.radar-only-layout .radar-box,
+.detail-visual-column .radar-box{
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  display:block!important;
+  padding:18px!important;
+}
+.detail-visual-column .radar-svg-wrap{
+  min-height:0!important;
+  overflow:visible!important;
+  padding:6px 8px 0!important;
+}
+.detail-visual-column .radar-svg{
+  max-width:365px!important;
+  width:100%!important;
+  overflow:visible!important;
+}
+.detail-visual-column .radar-label{
+  font-size:11.2px!important;
+}
+.detail-visual-column .radar-value{
+  font-size:10.4px!important;
+}
+.detail-visual-column .radar-mini-list{
+  grid-template-columns:repeat(2,1fr)!important;
+  gap:7px 9px!important;
+  margin-top:8px!important;
+}
+.detail-visual-column .radar-mini-list div{
+  font-size:12px!important;
+  padding:8px 10px!important;
+}
+.detail-bars-box{
+  min-height:0!important;
+  height:auto!important;
+}
+.detail-donut-box{
+  min-height:0!important;
+  height:auto!important;
+  padding:17px 18px!important;
+}
+.detail-donut-box .donut-wrap{
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:18px!important;
+}
+.detail-donut-box .donut-chart{
+  width:146px!important;
+  height:146px!important;
+  flex:0 0 146px!important;
+}
+.detail-donut-box .chart-legend{
+  flex:1 1 auto!important;
+  width:auto!important;
+  max-width:none!important;
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:9px!important;
+}
+.detail-donut-box .chart-legend div{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:12px!important;
+  padding:10px 12px!important;
+  border:1px solid #e2e9f3!important;
+  border-radius:12px!important;
+  background:#f8fbff!important;
+  font-size:14.2px!important;
+  line-height:1.25!important;
+}
+.detail-donut-box .chart-legend b{
+  font-size:14.2px!important;
+  font-weight:900!important;
+}
+.detail-donut-box .chart-legend em{
+  font-style:normal!important;
+  color:#10213d!important;
+  font-size:15.5px!important;
+  font-weight:950!important;
+  letter-spacing:-.02em!important;
+}
+.detail-donut-box .viz-note{
+  margin-top:10px!important;
+  font-size:12.8px!important;
+  line-height:1.45!important;
+}
+@media(max-width:1100px){
+  .detail-visual-column{grid-template-rows:auto auto!important;}
+  .detail-visual-grid #countryMap{height:360px!important;min-height:330px!important;}
+}
+@media(max-width:720px){
+  .detail-donut-box .donut-wrap{flex-direction:column!important;align-items:center!important;}
+  .detail-donut-box .chart-legend{width:100%!important;}
+}
+
 </style>
 </head>
 <body>
@@ -1727,14 +2091,17 @@ h1{font-size:clamp(29px,3.8vw,46px);letter-spacing:-.055em;}
   </section>
 
   <section class="top-dashboard compact-top-dashboard">
-    <div class="metric-column">
-      <div class="card metric"><label>Filtered Health ODA Projects</label><strong>833</strong><p>KOICA ODA 실적보고 로데이터에서 추출한 보건·의료 관련 사업 수</p></div>
-      <div class="card metric"><label>Searchable Countries</label><strong id="countryCount">-</strong><p>분석 데이터셋 내 검색 가능한 국가 수</p></div>
-    </div>
-
     <div class="card search-card search-report-card">
-      <span class="eyebrow">Country Search</span>
-      <h2>국가 검색 및 추천 리포트</h2>
+      <div class="search-head-row">
+        <div class="search-title-block">
+          <span class="eyebrow">Country Search</span>
+          <h2>국가 검색 및 추천 리포트</h2>
+        </div>
+        <div class="mini-metrics" aria-label="분석 데이터 요약">
+          <div class="mini-metric"><span>보건의료 ODA 사업</span><strong>833건</strong></div>
+          <div class="mini-metric"><span>검색 가능 국가</span><strong><em id="countryCount">-</em>개국</strong></div>
+        </div>
+      </div>
       <div class="search-row">
         <input id="searchInput" placeholder="예: 소말리아, 남수단, 나이지리아, 마다가스카르" oninput="renderList()">
         <button onclick="selectFirst()">검색</button>
@@ -2347,6 +2714,13 @@ function f(v, digits=1) {
   if (v === null || v === undefined || Number.isNaN(Number(v))) return '-';
   return Number(v).toFixed(digits);
 }
+function addUnit(text, suffix='') {
+  if (!suffix || text === '-' || text === null || text === undefined) return text || '-';
+  return `${text}${suffix}`;
+}
+function percentMetricKey(key = '') {
+  return ['maternal_mortality', 'infant_mortality', 'dpt_immunization', 'tb_incidence'].includes(key);
+}
 function filteredData() {
   const q = document.getElementById('searchInput').value.trim().toLowerCase();
   return DATA.filter(d => {
@@ -2426,6 +2800,12 @@ function fMetric(value, key = '', digits = 1) {
 function indicatorMetric(label, value, key = '', suffix = '') {
   return indicator(label, displayMetricValue(value, key), suffix);
 }
+function fMetricUnit(value, key = '', suffix = '', digits = 1) {
+  return addUnit(fMetric(value, key, digits), suffix);
+}
+function fUnit(value, suffix = '', digits = 1) {
+  return addUnit(f(value, digits), suffix);
+}
 
 
 function clampScore(value) {
@@ -2459,8 +2839,8 @@ function radarPoints(values, cx, cy, r) {
       ...item,
       x: cx + Math.cos(angle) * r * ratio,
       y: cy + Math.sin(angle) * r * ratio,
-      lx: cx + Math.cos(angle) * (r + 30),
-      ly: cy + Math.sin(angle) * (r + 30),
+      lx: cx + Math.cos(angle) * (r + 32),
+      ly: cy + Math.sin(angle) * (r + 32),
       vx: cx + Math.cos(angle) * (r * ratio + 12),
       vy: cy + Math.sin(angle) * (r * ratio + 12),
       angle
@@ -2497,7 +2877,7 @@ function radarChartHTML(d) {
     {label:'지원공백', value:supportGap},
     {label:'KOICA 지원', value:d.koica_health_support_score}
   ];
-  const cx = 170, cy = 128, r = 82;
+  const cx = 210, cy = 160, r = 106;
   const pts = radarPoints(items, cx, cy, r);
   const area = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
   const grid = [0.25,0.5,0.75,1].map(level =>
@@ -2506,9 +2886,9 @@ function radarChartHTML(d) {
   const axes = pts.map(p => `<line class="radar-axis" x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(p.angle) * r).toFixed(1)}" y2="${(cy + Math.sin(p.angle) * r).toFixed(1)}"></line>`).join('');
   const labels = pts.map(p => `
     <text class="radar-label" x="${p.lx.toFixed(1)}" y="${p.ly.toFixed(1)}" text-anchor="${radarAnchor(p.lx, cx)}">${p.label}</text>
-    <text class="radar-value" x="${p.lx.toFixed(1)}" y="${(p.ly + 13).toFixed(1)}" text-anchor="${radarAnchor(p.lx, cx)}">${radarDisplayValue(p.value)}</text>
+    <text class="radar-value" x="${p.lx.toFixed(1)}" y="${(p.ly + 17).toFixed(1)}" text-anchor="${radarAnchor(p.lx, cx)}">${radarDisplayValue(p.value)}</text>
   `).join('');
-  const points = pts.map(p => `<circle class="radar-point" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4"></circle>`).join('');
+  const points = pts.map(p => `<circle class="radar-point" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5"></circle>`).join('');
   const mini = items.map(item => `
     <div><span>${item.label}</span><b>${radarDisplayValue(item.value)}</b></div>
   `).join('');
@@ -2518,7 +2898,7 @@ function radarChartHTML(d) {
       <h4>${d.country} 점수 다각형 차트</h4>
       <p>선택 국가의 핵심 점수를 레이더 형태로 표시해 강점과 취약 영역을 한눈에 비교합니다.</p>
       <div class="radar-svg-wrap">
-        <svg class="radar-svg" viewBox="0 0 340 270" role="img" aria-label="${d.country} 점수 다각형 차트">
+        <svg class="radar-svg" viewBox="0 0 420 340" role="img" aria-label="${d.country} 점수 다각형 차트" overflow="visible">
           ${grid}
           ${axes}
           <polygon class="radar-area" points="${area}"></polygon>
@@ -2532,46 +2912,48 @@ function radarChartHTML(d) {
 }
 
 function scoreVisualHTML(d) {
-  const gap = chartScoreValue(d.gap_score);
-
   return `
     <div class="score-visual-card">
       <span>Score Visualization</span>
       <h3>점수 기반 시각화 자료</h3>
-      <p>선택 국가의 우선검토 점수, 세부 점수, 다각형 점수 분포를 함께 확인할 수 있습니다.</p>
+      <p>선택 국가의 핵심 점수를 다각형 차트로 크게 표시하여 우선검토 필요성과 취약 영역을 한눈에 확인할 수 있습니다.</p>
+      <div class="score-visual-layout radar-only-layout">
+        ${radarChartHTML(d)}
+      </div>
+    </div>
+  `;
+}
 
-      <div class="score-visual-layout">
-        <div class="score-left-stack">
-          ${radarChartHTML(d)}
+function scoreDonutHTML(d) {
+  const gap = chartScoreValue(d.gap_score);
+  return `
+    <div class="viz-box detail-donut-box">
+      <h4>우선검토 점수 도넛 차트</h4>
+      <div class="donut-wrap">
+        <div class="donut-chart" style="background:conic-gradient(#2463eb 0% ${gap}%, #e7ecf4 ${gap}% 100%);">
+          <div class="donut-center"><div><strong>${f(d.gap_score)}</strong><small>${levelText(d)}</small></div></div>
         </div>
-
-        <div class="score-chart-grid">
-          <div class="viz-box">
-            <h4>우선검토 점수 도넛 차트</h4>
-            <div class="donut-wrap">
-              <div class="donut-chart" style="background:conic-gradient(#2463eb 0% ${gap}%, #e7ecf4 ${gap}% 100%);">
-                <div class="donut-center"><div><strong>${f(d.gap_score)}</strong><small>${levelText(d)}</small></div></div>
-              </div>
-              <div class="chart-legend">
-                <div><b><span class="legend-dot" style="background:#2463eb"></span>우선검토 점수</b><em>${f(d.gap_score)}</em></div>
-                <div><b><span class="legend-dot" style="background:#e7ecf4"></span>남은 구간</b><em>${f(100-gap)}</em></div>
-              </div>
-            </div>
-            <p class="viz-note">점수가 높을수록 보건의료 ODA 사업을 우선 검토할 필요성이 큰 국가로 해석할 수 있습니다.</p>
-          </div>
-
-          <div class="viz-box">
-            <h4>세부 점수 막대 차트</h4>
-            <div class="bar-chart">
-              ${scoreBar('불균형 점수', d.gap_score)}
-              ${scoreBar('보건수요 점수', d.health_need_score)}
-              ${scoreBar('개발취약성', d.vulnerability_score)}
-              ${scoreBar('KOICA 지원', d.koica_health_support_score)}
-            </div>
-            <p class="viz-note">막대 차트는 선택 국가의 핵심 점수 지표를 한눈에 확인하기 위한 시각화입니다.</p>
-          </div>
+        <div class="chart-legend">
+          <div><b><span class="legend-dot" style="background:#2463eb"></span>우선검토 점수</b><em>${f(d.gap_score)}</em></div>
+          <div><b><span class="legend-dot" style="background:#e7ecf4"></span>남은 구간</b><em>${f(100-gap)}</em></div>
         </div>
       </div>
+      <p class="viz-note">점수가 높을수록 보건의료 ODA 사업을 우선 검토할 필요성이 큰 국가로 해석할 수 있습니다.</p>
+    </div>
+  `;
+}
+
+function scoreBarsHTML(d) {
+  return `
+    <div class="viz-box detail-bars-box">
+      <h4>세부 점수 막대 차트</h4>
+      <div class="bar-chart">
+        ${scoreBar('불균형 점수', d.gap_score)}
+        ${scoreBar('보건수요 점수', d.health_need_score)}
+        ${scoreBar('개발취약성', d.vulnerability_score)}
+        ${scoreBar('KOICA 지원', d.koica_health_support_score)}
+      </div>
+      <p class="viz-note">막대 차트는 선택 국가의 핵심 점수 지표를 한눈에 확인하기 위한 시각화입니다.</p>
     </div>
   `;
 }
@@ -3068,7 +3450,7 @@ async function renderCountryMap(countryData) {
         padding: [36, 36],
         maxZoom: 5
       });
-      selectedLayer.openPopup();
+      // 선택 국가 팝업은 자동으로 열지 않고, 사용자가 지도를 클릭했을 때만 표시되도록 유지
     } else {
       countryMap.setView([18, 20], 2);
       mapBox.insertAdjacentHTML('afterend', '<div class="map-warning">해당 국가의 지도 경계를 자동으로 찾지 못했습니다. 국가명 또는 ISO 코드를 확인해 주세요.</div>');
@@ -3104,19 +3486,25 @@ function renderDetail() {
     </div>
 
     <div class="detail-visual-grid">
-      <div class="map-card">
-        <span>World Map</span>
-        <h3>${d.country} 위치 지도</h3>
-        <p>선택한 국가를 세계지도 위에서 하늘색과 굵은 테두리로 표시합니다.</p>
-        <div id="countryMap"></div>
-        <div class="map-legend">
-          <span class="legend-chip"><span class="legend-color" style="background:#38bdf8;border-color:#0f172a;"></span>선택 국가</span>
-          <span class="legend-chip"><span class="legend-color" style="background:#dff6ff;"></span>분석 대상 국가</span>
+      <div class="detail-visual-column">
+        <div class="map-card">
+          <span>World Map</span>
+          <h3>${d.country} 위치 지도</h3>
+          <p>선택한 국가를 세계지도 위에서 하늘색과 굵은 테두리로 표시합니다.</p>
+          <div id="countryMap"></div>
+          <div class="map-legend">
+            <span class="legend-chip"><span class="legend-color" style="background:#38bdf8;border-color:#0f172a;"></span>선택 국가</span>
+            <span class="legend-chip"><span class="legend-color" style="background:#dff6ff;"></span>분석 대상 국가</span>
+          </div>
+          <div class="map-help">※ 지도를 확대·축소해 주변 국가와 지역적 위치를 함께 확인할 수 있습니다.</div>
         </div>
-        <div class="map-help">※ 지도를 확대·축소해 주변 국가와 지역적 위치를 함께 확인할 수 있습니다.</div>
+        ${scoreDonutHTML(d)}
       </div>
 
-      ${scoreVisualHTML(d)}
+      <div class="detail-visual-column">
+        ${scoreVisualHTML(d)}
+        ${scoreBarsHTML(d)}
+      </div>
     </div>
 
     <div class="detail-bottom-grid">
@@ -3126,7 +3514,7 @@ function renderDetail() {
           <p>${oneLineSummary(d)}</p>
         </div>
 
-        <div class="reco compact-reco"><span>Recommended Action</span><h3>${d.service}</h3></div>
+        <div class="reco compact-reco"><span>추천 사업 방향</span><h3>${d.service}</h3></div>
 
         <div class="action-grid compact-actions">
           <div class="action">
@@ -3146,21 +3534,21 @@ function renderDetail() {
 
         <div class="detail-grid compact-indicators">
           ${indicator('KOICA 보건사업 수', d.health_project_count, '건')}
-          ${indicatorMetric('산모사망률', d.maternal_mortality, 'maternal_mortality')}
-          ${indicator('영아사망률', d.infant_mortality)}
+          ${indicatorMetric('산모사망률', d.maternal_mortality, 'maternal_mortality', '%')}
+          ${indicator('영아사망률', d.infant_mortality, '%')}
           ${indicator('기대수명', d.life_expectancy, '세')}
           ${indicator('의사 수', d.physicians_per_1000, '/1천명')}
           ${indicator('병상 수', d.hospital_beds_per_1000, '/1천명')}
           ${indicator('DPT 예방접종률', d.dpt_immunization, '%')}
-          ${indicatorMetric('결핵 발생률', d.tb_incidence, 'tb_incidence')}
+          ${indicatorMetric('결핵 발생률', d.tb_incidence, 'tb_incidence', '%')}
         </div>
 
         <div class="reason-box compact-reasons">
           <h3>추천 근거</h3>
           <div class="reason-lines">
-            <div><b>모자보건 부담</b> 산모사망률 ${fMetric(d.maternal_mortality, 'maternal_mortality')}, 영아사망률 ${f(d.infant_mortality)}</div>
+            <div><b>모자보건 부담</b> 산모사망률 ${fMetricUnit(d.maternal_mortality, 'maternal_mortality', '%')}, 영아사망률 ${fUnit(d.infant_mortality, '%')}</div>
             <div><b>의료자원</b> 의사 수 ${f(d.physicians_per_1000)}, 병상 수 ${f(d.hospital_beds_per_1000)}</div>
-            <div><b>감염병/예방</b> 결핵 ${fMetric(d.tb_incidence, 'tb_incidence')}, DPT ${f(d.dpt_immunization)}%</div>
+            <div><b>감염병/예방</b> 결핵 ${fMetricUnit(d.tb_incidence, 'tb_incidence', '%')}, DPT ${fUnit(d.dpt_immunization, '%')}</div>
             <div><b>추천 방향</b> ${d.service}</div>
           </div>
         </div>
@@ -3287,7 +3675,12 @@ function diffText(value, otherValue, key = '') {
   if (numeric === null || otherNumeric === null) return '';
   const diff = Math.abs(numeric - otherNumeric);
   if (diff <= 0.000001) return '';
-  return `<span class="compare-mirror-diff">차이 ${f(diff)}</span>`;
+  return `<span class="compare-mirror-diff">차이 ${addUnit(f(diff), percentMetricKey(key) ? '%' : '')}</span>`;
+}
+
+function compareDisplayText(numeric, key = '') {
+  if (numeric === null || numeric === undefined || Number.isNaN(Number(numeric))) return '-';
+  return addUnit(f(numeric), percentMetricKey(key) ? '%' : '');
 }
 
 function mirrorSideHTML(side, value, otherValue, maxValue, key = '') {
@@ -3316,12 +3709,12 @@ function mirrorSideHTML(side, value, otherValue, maxValue, key = '') {
     : `right:${sharedWidth}%;width:${diffWidth}%;`;
 
   const track = `
-    <div class="compare-mirror-track" title="${numeric === null ? '-' : f(numeric)}">
+    <div class="compare-mirror-track" title="${compareDisplayText(numeric, key)}">
       <div class="compare-mirror-base" style="width:${isHigher ? sharedWidth : totalWidth}%;"></div>
       ${isHigher && diffWidth > 0.3 ? `<div class="compare-mirror-red" style="${redStyle}"></div>` : ''}
     </div>
   `;
-  const valueBox = `<div class="compare-mirror-value">${f(numeric)}${isHigher ? diffText(value, otherValue, key) : ''}</div>`;
+  const valueBox = `<div class="compare-mirror-value">${compareDisplayText(numeric, key)}${isHigher ? diffText(value, otherValue, key) : ''}</div>`;
 
   return `
     <div class="compare-mirror-side ${sideClass}">
